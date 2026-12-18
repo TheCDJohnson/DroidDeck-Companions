@@ -20,6 +20,23 @@
       "screenshot": "screenshots/isaac-duo.png"
     },
     {
+      "id": "queens-domain-ds",
+      "name": "Queen's Domain DS",
+      "version": "0.3.0",
+      "author": "CD'sRetroCorner",
+      "description": "Live area map, vitals, XP, weapon stats, coins and consumables for Queen's Domain. Installs the UE4SS mod loader and a small read-only Lua mod.",
+      "games": [
+        1799840
+      ],
+      "permissions": [
+        "game-files:read"
+      ],
+      "url": "https://github.com/TheCDJohnson/Queens-Domain-DS/releases/download/v0.3.0/queens-domain-ds-0.3.0.ddcompanion",
+      "sha256": "8a8f88ddb6e7daf9b3437330bd87f43ce2614ef379f9425f7583438a28c4c098",
+      "size": 209720,
+      "screenshot": "screenshots/queens-domain-ds.png"
+    },
+    {
       "id": "skyrim-dual-screen",
       "name": "Skyrim Dual Screen",
       "version": "1.0.2",
