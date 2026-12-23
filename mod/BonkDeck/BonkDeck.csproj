@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    LoaderDir: a folder holding BepInEx/core (BepInEx 6 IL2CPP).
+    GameDir (optional): the game folder after one BepInEx launch. With it, Unity calls are checked against the
+    game's real assemblies; without it, against the small stand-ins in ../stubs, so no game files are needed.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>BonkDeck</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <NoWarn>NETSDK1138</NoWarn>
+    <LoaderDir Condition="'$(LoaderDir)' == '' and '$(GameDir)' != ''">$(GameDir)</LoaderDir>
+    <LoaderDir Condition="'$(LoaderDir)' == ''">$(MSBuildThisFileDirectory)../../loader</LoaderDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(LoaderDir)/BepInEx/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(LoaderDir)/BepInEx/core/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(LoaderDir)/BepInEx/core/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(LoaderDir)/BepInEx/core/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(LoaderDir)/BepInEx/core/0Harmony.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GameDir)' != ''">
+    <Reference Include="$(GameDir)/BepInEx/interop/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(GameDir)/BepInEx/interop/Il2Cppmscorlib.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GameDir)' == ''">
+    <ProjectReference Include="../stubs/UnityEngine.CoreModule.csproj" Private="false" />
+  </ItemGroup>
+</Project>

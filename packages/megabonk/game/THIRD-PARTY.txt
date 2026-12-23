@@ -1,0 +1,6 @@
+winhttp.dll and doorstop_config.ini are UnityDoorstop (https://github.com/NeighTools/UnityDoorstop, LGPL-2.1) as shipped
+with BepInEx 6.0.0-be.793 (https://github.com/BepInEx/BepInEx, LGPL-2.1), unchanged. BepInEx itself and its .NET runtime
+are downloaded when the package is turned on, from BepInExPack IL2CPP 6.0.788 on Thunderstore.
+BonkDeck's knowledge of the game's classes comes from MegaBonkPlus by Elias Funke (https://github.com/Rez1ce/MegaBonkPlus,
+MIT), megabonk_research by lukeod (https://github.com/lukeod/megabonk_research, MIT) and megabonk_mods by pythoninthegrass
+(https://github.com/pythoninthegrass/megabonk_mods, Unlicense). None of their code is included.

@@ -1,0 +1,24 @@
+name: Build Megabonk
+on:
+  push:
+    branches: [megabonk]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: python3 mod/fetch_loader.py
+      - run: dotnet build mod/BonkDeck/BonkDeck.csproj -c Release -o out
+      - run: cp out/BonkDeck.dll packages/megabonk/game/BepInEx/plugins/BonkDeck/
+      - run: python3 tools/pack.py packages/megabonk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: megabonk-companion
+          path: dist/*.ddcompanion
+          if-no-files-found: error

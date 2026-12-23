@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "megabonk",
+  "name": "Megabonk Map and Damage",
+  "version": "0.1.0",
+  "author": "CD's Retro Corner",
+  "description": "A big map of the stage you can drag, zoom and pin, a damage meter with your average DPS over the last 60 seconds, and your character's stats, weapons, tomes and items, drawn with the game's own map and icons.",
+  "games": [{ "steam": 3405340 }],
+  "page": "page/index.html",
+  "link": { "listen": "tcp://127.0.0.1:27421", "framing": "lines", "token": true },
+  "install": {
+    "files": [
+      { "from": "game/winhttp.dll", "to": "winhttp.dll" },
+      { "from": "game/doorstop_config.ini", "to": "doorstop_config.ini" },
+      { "from": "game/BepInEx/plugins/BonkDeck", "to": "BepInEx/plugins/BonkDeck" },
+      { "from": "game/BepInEx/config/BepInEx.cfg", "to": "BepInEx/config/BepInEx.cfg" }
+    ],
+    "downloads": [
+      {
+        "url": "https://gcdn.thunderstore.io/live/repository/packages/BepInEx-BepInExPack_IL2CPP-6.0.788.zip",
+        "sha256": "ce25d925f9eaba817214f5d6b2083b8e135ed0592b5a61b9f75ea5d4c02f5300",
+        "to": "BepInEx/core",
+        "unzip": true,
+        "from": "BepInExPack/BepInEx/core",
+        "ifMissing": "BepInEx/core/BepInEx.Unity.IL2CPP.dll"
+      },
+      {
+        "url": "https://gcdn.thunderstore.io/live/repository/packages/BepInEx-BepInExPack_IL2CPP-6.0.788.zip",
+        "sha256": "ce25d925f9eaba817214f5d6b2083b8e135ed0592b5a61b9f75ea5d4c02f5300",
+        "to": "dotnet",
+        "unzip": true,
+        "from": "BepInExPack/dotnet",
+        "ifMissing": "dotnet/coreclr.dll"
+      }
+    ],
+    "env": {
+      "WINEDLLOVERRIDES": "winhttp=n,b",
+      "FEX_SMCCHECKS": "mtrack",
+      "FEX_MULTIBLOCK": "0",
+      "DOTNET_TieredCompilation": "0",
+      "DOTNET_gcConcurrent": "0",
+      "DOTNET_PROCESSOR_COUNT": "2"
+    }
+  },
+  "permissions": ["commands"]
+}

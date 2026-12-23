@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Megabonk Companion</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/droiddeck/bridge.js"></script>
+</head>
+<body>
+  <div id="frame">
+    <header>
+      <nav role="tablist">
+        <button role="tab" data-tab="map">Map</button>
+        <button role="tab" data-tab="damage">Damage</button>
+        <button role="tab" data-tab="hero">Character</button>
+      </nav>
+      <p id="clock"></p>
+    </header>
+    <div id="vitals" hidden>
+      <div class="bar hp"><i></i><span></span></div>
+      <div class="bar shield"><i></i><span></span></div>
+      <div class="bar xp"><i></i><span></span></div>
+    </div>
+    <main>
+      <section id="map" hidden>
+        <canvas id="canvas"></canvas>
+        <div id="tools">
+          <button id="in" aria-label="Zoom in">+</button>
+          <button id="out" aria-label="Zoom out">-</button>
+          <button id="center" aria-label="Follow me">Me</button>
+          <button id="whole" aria-label="Whole map">All</button>
+          <button id="filter" aria-label="Choose markers">Key</button>
+        </div>
+        <button id="dpschip" aria-label="Open the damage meter"></button>
+        <div id="spot" hidden></div>
+        <div id="legend" hidden></div>
+      </section>
+      <section id="damage" class="scroll" hidden></section>
+      <section id="hero" class="scroll" hidden></section>
+      <section id="empty" hidden><h1></h1><p></p></section>
+    </main>
+    <div id="sheet" hidden></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

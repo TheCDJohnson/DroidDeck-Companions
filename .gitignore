@@ -1,2 +1,7 @@
 __pycache__/
 dist/
+bin/
+obj/
+out/
+loader/
+packages/*/game/BepInEx/plugins/BonkDeck/BonkDeck.dll
