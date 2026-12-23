@@ -8,7 +8,7 @@ A bottom-screen companion for Megabonk, built on [DroidDeck-Companion-Template](
 
 The map, icons, names and descriptions are copied from the running game. No game art is in this repository; the lettering and frames are original work in the style of the game's menus.
 
-> **Status:** the page is tested in a desktop browser with made-up data. The mod has not been run with the game yet.
+> **Status:** tested with the real game on an AYN Thor.
 
 The mod changes no stat, enemy, score or save. For a few frames per stage it hides the game's map icons while it copies the map. It is still a mod: turn off **Upload score to Leaderboards** in the game's settings before playing with it.
 

@@ -2,6 +2,7 @@ name: Build Megabonk
 on:
   push:
     branches: [megabonk]
+    tags: ["megabonk-*"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,3 +28,20 @@ jobs:
           name: megabonk-companion
           path: dist/*.ddcompanion
           if-no-files-found: error
+  # A tag named megabonk-<version> publishes that build as a release.
+  release:
+    if: startsWith(github.ref, 'refs/tags/megabonk-')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: megabonk-companion
+          path: dist
+      - run: test -f "dist/$GITHUB_REF_NAME.ddcompanion"
+      - run: gh release create "$GITHUB_REF_NAME" "dist/$GITHUB_REF_NAME.ddcompanion" --verify-tag --title "Megabonk Map and Damage ${GITHUB_REF_NAME#megabonk-}" --notes-file packages/megabonk/RELEASE.md
+        env:
+          GH_TOKEN: ${{ github.token }}
