@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "queens-domain-ds",
+  "name": "Queen's Domain DS",
+  "version": "0.4.0",
+  "author": "CD'sRetroCorner",
+  "description": "Live area map, vitals, XP, weapon stats, coins and consumables for Queen's Domain. Installs the UE4SS mod loader and a small read-only Lua mod.",
+  "games": [{ "steam": 1799840 }],
+  "page": "page/index.html",
+  "install": {
+    "files": [{ "from": "game/QueensDomainDS", "to": "QueensDomain/Binaries/Win64/ue4ss/Mods/QueensDomainDS" }],
+    "downloads": [{
+      "url": "https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip",
+      "sha256": "251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45",
+      "to": "QueensDomain/Binaries/Win64",
+      "unzip": true,
+      "ifMissing": "QueensDomain/Binaries/Win64/ue4ss/UE4SS.dll"
+    }],
+    "env": { "WINEDLLOVERRIDES": "dwmapi=n,b" }
+  },
+  "permissions": ["game-files:read"]
+}

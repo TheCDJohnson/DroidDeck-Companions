@@ -1,0 +1,71 @@
+@font-face { font-family: Rokkitt; src: url(rokkitt.ttf); font-weight: 100 900; }
+:root { --ground: #11120c; --text: #ece9dd; --dim: #aaa898; --red: #e0514e; --light: #b4ccc2; --dark: #2c3f40;
+  --stone: url(stone.png) 0 0 / 256px; --moss: url(moss.png) 0 0 / 256px; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ground); color: var(--text); font: 400 16px/1.2 Rokkitt, "Noto Serif", serif; text-shadow: 1px 1px 0 #000, 0 0 3px #000; user-select: none; }
+b, strong { font-weight: 500; }
+button { font: inherit; color: var(--text); text-shadow: inherit; background: var(--stone); border: 2px solid; border-color: var(--light) var(--dark) var(--dark) var(--light); border-radius: 0; min-height: 40px; min-width: 40px; padding: 0 10px; }
+button:active { border-color: var(--dark) var(--light) var(--light) var(--dark); }
+
+/* Dark panels sunk into one slab of stone. */
+#game { display: grid; grid-template-columns: minmax(0, 1fr) 200px; grid-template-rows: minmax(0, 1fr) auto; gap: 7px; height: 100%; padding: 7px; background: var(--stone); }
+#map, #side, #player { border: 2px solid; border-color: var(--dark) var(--light) var(--light) var(--dark); }
+#map { position: relative; min-height: 0; overflow: hidden; background: var(--ground); }
+#canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#place { position: absolute; left: 9px; top: 6px; right: 56px; pointer-events: none; text-shadow: 1px 1px 0 #000, 0 0 3px #000, 0 0 7px #000; }
+#area { display: block; font-size: 22px; line-height: 1.1; }
+#nearest { font-size: 14px; }
+#zoom { position: absolute; right: 6px; top: 6px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+#zoom button { font-size: 22px; }
+#zoom #center { font-size: 15px; }
+#layers { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 5px; padding: 6px; overflow-x: auto; scrollbar-width: none; }
+#layers::-webkit-scrollbar { display: none; }
+#layers button { flex: none; font-size: 15px; box-shadow: inset 0 0 0 99px rgba(10, 14, 12, .62); color: var(--dim); }
+#layers button::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 8px 1px 2px; transform: rotate(45deg); border: 2px solid var(--c); }
+#layers button.on { color: var(--text); box-shadow: none; }
+#layers button.on::before { background: var(--c); box-shadow: 0 0 0 1px #000; }
+
+#side { display: flex; flex-direction: column; min-height: 0; background: var(--moss); }
+#vitals, #gear, .row { padding: 6px 9px; }
+#vitals { display: grid; gap: 5px; }
+.vital header, .stats, .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+b, #coins, #player span { font-variant-numeric: lining-nums tabular-nums; }
+.bar { height: 9px; margin-top: 1px; background: #000; border: 1px solid #000; overflow: hidden; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, rgba(0, 0, 0, .3), transparent) var(--c); transition: width .2s linear; }
+.pips { display: flex; gap: 3px; margin-top: 1px; }
+.pips i { flex: 1; height: 9px; background: #000; border: 1px solid #000; }
+.pips i.on { background: linear-gradient(90deg, rgba(0, 0, 0, .3), transparent) var(--c); }
+/* Sword jumps are diamonds, as on the game's own HUD. */
+.diamonds { justify-content: flex-start; gap: 5px; padding: 2px 3px 3px; }
+.diamonds i { flex: none; width: 11px; height: 11px; transform: rotate(45deg); background: #000; border: 1px solid #6d7a78; }
+.diamonds i.on { background: linear-gradient(135deg, #fff, var(--c)); border-color: #fff; }
+/* A ridge of stone between sections. */
+#gear, .row { border-top: 5px solid; border-image: linear-gradient(#b4ccc2, #6f918e 45%, #2c3f40) 1; }
+#weapon { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; }
+#weapon-line { display: flex; align-items: center; gap: 7px; }
+#weapon-line .bar { flex: 1; margin: 0; }
+#weapon-xp-text { flex: none; font-size: 14px; }
+#weapon-xp-text:empty { display: none; }
+#gear, #player { --c: var(--red); }
+#player { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 5px 9px; background: var(--moss); font-size: 18px; }
+#player b, #player span { flex: none; }
+#player span { font-size: 16px; }
+#player .bar { flex: 1; height: 16px; margin: 0; }
+#coins::before { content: ""; display: inline-block; width: 13px; height: 13px; margin: 0 6px -1px 0; border-radius: 50%; border: 1px solid #3b2a08; background: radial-gradient(circle at 40% 35%, #e8c65a 15%, #8c6a1c 60%, #5a4210); }
+#coins:empty::before { display: none; }
+.row { padding-bottom: 3px; }
+#items { flex: 1; min-height: 0; margin: 0; padding: 0 0 3px; overflow-y: auto; list-style: none; scrollbar-width: none; }
+#items::-webkit-scrollbar { display: none; }
+#items li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 9px; }
+#items li span { min-width: 0; }
+#items li.selected { background: rgba(88, 128, 50, .88); }
+
+#waiting { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 24px; text-align: center; background: var(--moss); border: 16px solid; border-image: url(stone.png) 24 round; }
+#waiting h1 { margin: 0 0 6px; font-size: 38px; font-weight: 500; }
+#waiting p { margin: 0; max-width: 40ch; font-size: 18px; }
+
+@media (orientation: portrait) {
+  #game { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 46%) auto; }
+  #vitals { grid-template-columns: 1fr 1fr; gap: 5px 16px; }
+}
