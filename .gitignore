@@ -5,3 +5,5 @@ obj/
 out/
 loader/
 packages/*/game/BepInEx/plugins/BonkDeck/BonkDeck.dll
+out-boot/
+packages/*/game/BepInEx/core/

@@ -27,7 +27,7 @@ namespace BonkDeck;
 public class Plugin : BasePlugin
 {
     public const string Id = "cdsretrocorner.megabonk.bonkdeck";
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
     internal static new ManualLogSource Log;
     internal static Link Link;
 

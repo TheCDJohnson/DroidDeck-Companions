@@ -20,14 +20,18 @@ The "Build Megabonk" workflow compiles the mod and attaches the `.ddcompanion` t
 python3 mod/fetch_loader.py
 dotnet build mod/BonkDeck/BonkDeck.csproj -c Release -o out
 cp out/BonkDeck.dll packages/megabonk/game/BepInEx/plugins/BonkDeck/
+dotnet build mod/BonkBoot/BonkBoot.csproj -c Release -o out-boot
+mkdir -p packages/megabonk/game/BepInEx/core && cp out-boot/BonkBoot.dll packages/megabonk/game/BepInEx/core/
 python3 tools/pack.py packages/megabonk
 ```
 
-Then import `dist/megabonk-0.1.0.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
+Then import `dist/megabonk-0.1.1.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
 
 ## First launch
 
 Turning it on downloads the BepInEx 6 mod loader. On the first game launch, and again after a game update, BepInEx spends a while reading the game before it starts. The package uses the same light loader setup as the Ball x Pit companion; other Megabonk mods may not work next to it.
+
+BepInEx is started through `BonkBoot.dll`, which makes it write its files on one thread. With several, the first launch froze at "Writing assemblies..." on a handheld.
 
 If something is missing, look at `BepInEx/LogOutput.log` in the game folder. Lines from this mod say `BonkDeck` and name any game class, field or Unity function it could not find.
 

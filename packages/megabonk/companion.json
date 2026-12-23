@@ -2,7 +2,7 @@
   "format": 1,
   "id": "megabonk",
   "name": "Megabonk Map and Damage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "CD's Retro Corner",
   "description": "A big map of the stage you can drag, zoom and pin, a damage meter with your average DPS over the last 60 seconds, and your character's stats, weapons, tomes and items, drawn with the game's own map and icons.",
   "games": [{ "steam": 3405340 }],
@@ -12,6 +12,7 @@
     "files": [
       { "from": "game/winhttp.dll", "to": "winhttp.dll" },
       { "from": "game/doorstop_config.ini", "to": "doorstop_config.ini" },
+      { "from": "game/BepInEx/core/BonkBoot.dll", "to": "BepInEx/core/BonkBoot.dll" },
       { "from": "game/BepInEx/plugins/BonkDeck", "to": "BepInEx/plugins/BonkDeck" },
       { "from": "game/BepInEx/config/BepInEx.cfg", "to": "BepInEx/config/BepInEx.cfg" }
     ],
