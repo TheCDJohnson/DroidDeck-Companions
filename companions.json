@@ -22,7 +22,7 @@
     },
     {
       "id": "queens-domain-ds",
-      "name": "Queen's Domain DS",
+      "name": "Queens Domain DS",
       "version": "0.3.0",
       "author": "CD'sRetroCorner",
       "description": "Live area map, vitals, XP, weapon stats, coins and consumables for Queen's Domain. Installs the UE4SS mod loader and a small read-only Lua mod.",

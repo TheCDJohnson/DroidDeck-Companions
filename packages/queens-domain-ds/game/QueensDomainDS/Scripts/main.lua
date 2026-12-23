@@ -1,4 +1,4 @@
--- Queen's Domain DS: writes the player's live state to state.json for the DroidDeck companion page.
+-- Queens Domain DS: writes the player's live state to state.json for the DroidDeck companion page.
 -- Read-only: it never changes the game or its saves.
 --
 -- Game field names were learned from davidciglesias/queens-domain-vr; the sublevel lookup and the coin item path from

@@ -1,4 +1,4 @@
-name: Build Queen's Domain DS
+name: Build Queens Domain DS
 on:
   push:
     branches: [queens-domain-ds]
@@ -13,6 +13,6 @@ jobs:
       - run: python3 tools/pack.py packages/queens-domain-ds
       - uses: actions/upload-artifact@v4
         with:
-          name: queens-domain-ds-companion
+          name: queens-domain-ds
           path: dist/*.ddcompanion
           if-no-files-found: error

@@ -1,4 +1,4 @@
-# Queen's Domain DS
+# Queens Domain DS
 
 A bottom-screen companion for [Queen's Domain](https://store.steampowered.com/app/1799840/) in DroidDeck: a live area map, health, energy, sword jumps, the weapon in hand with its damage, level and XP, coins and consumables, and the player's level and XP.
 
