@@ -1,4 +1,4 @@
-# Ball x Pit Evolutions for DroidDeck
+# Ball x Pit DS
 
 A bottom-screen companion for BALL x PIT, built on [DroidDeck-Companion-Template](https://github.com/Droid-Deck/DroidDeck-Companion-Template).
 
@@ -8,22 +8,22 @@ A bottom-screen companion for BALL x PIT, built on [DroidDeck-Companion-Template
 
 Tap any icon for what it is made from and what it evolves into. Names, recipes and icons are read from the running game, so nothing here lists them by hand and no game art is in this repository.
 
-> **Status:** tested with the real game on an AYN Thor. 0.1.2 adds a fix for a freeze on the first launch, taken from the Megabonk companion.
+> **Status:** tested with the real game on an AYN Thor. 0.1.2 adds a fix for a freeze on the first launch, taken from Megabonk DS.
 
 ## Build
 
-The "Build Ball x Pit" workflow compiles the mod and attaches the `.ddcompanion` to each run on the `ball-x-pit` branch. Or, with the .NET 8 SDK:
+The "Build Ball x Pit DS" workflow compiles the mod and attaches the `.ddcompanion` to each run on the `ball-x-pit-ds` branch. Or, with the .NET 8 SDK:
 
 ```
 python3 mod/fetch_loader.py
 dotnet build mod/PitDeck/PitDeck.csproj -c Release -o out
-cp out/PitDeck.dll packages/ball-x-pit/game/BepInEx/plugins/PitDeck/
+cp out/PitDeck.dll packages/ball-x-pit-ds/game/BepInEx/plugins/PitDeck/
 dotnet build mod/PitBoot/PitBoot.csproj -c Release -o out-boot
-mkdir -p packages/ball-x-pit/game/BepInEx/core && cp out-boot/PitBoot.dll packages/ball-x-pit/game/BepInEx/core/
-python3 tools/pack.py packages/ball-x-pit
+mkdir -p packages/ball-x-pit-ds/game/BepInEx/core && cp out-boot/PitBoot.dll packages/ball-x-pit-ds/game/BepInEx/core/
+python3 tools/pack.py packages/ball-x-pit-ds
 ```
 
-Then import `dist/ball-x-pit-0.1.2.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
+Then import `dist/ball-x-pit-ds-0.1.3.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
 
 ## First launch
 
@@ -35,16 +35,16 @@ Turning the package off removes the files it installed. BepInEx's generated `pit
 
 ## Preview
 
-`python3 tools/preview.py packages/ball-x-pit`, then open http://127.0.0.1:8765/. `preview/make_sample.py` rewrites the sample; its icons are drawn placeholders.
+`python3 tools/preview.py packages/ball-x-pit-ds`, then open http://127.0.0.1:8765/. `preview/make_sample.py` rewrites the sample; its icons are drawn placeholders.
 
 ## Layout
 
 | | |
 | --- | --- |
-| `packages/ball-x-pit/` | The package: manifest, page, files for the game folder |
+| `packages/ball-x-pit-ds/` | The package: manifest, page, files for the game folder |
 | `art/` | Scripts that draw the page's pixel font and frames, original work in the style of the game's menus |
 | `mod/PitDeck/` | The BepInEx 6 plugin. It reads game classes by name, so it builds without game files |
 | `mod/PitBoot/` | Starts BepInEx with its parallel work held to one thread; `mod/BootCheck/` tests that during the build |
 | `mod/stubs/` | Compile-time stand-ins for a few Unity calls. Pass `-p:GameDir=...` to build against the real ones |
 
-Port 27420. Credits are in `packages/ball-x-pit/game/THIRD-PARTY.txt`. MIT licensed.
+Port 27420. Credits are in `packages/ball-x-pit-ds/game/THIRD-PARTY.txt`. MIT licensed.

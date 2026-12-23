@@ -3,7 +3,7 @@
 import hashlib, io, json, pathlib, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-item = json.loads((ROOT / "packages/ball-x-pit/companion.json").read_text())["install"]["downloads"][0]
+item = json.loads((ROOT / "packages/ball-x-pit-ds/companion.json").read_text())["install"]["downloads"][0]
 blob = urllib.request.urlopen(item["url"]).read()
 if hashlib.sha256(blob).hexdigest() != item["sha256"]:
     raise SystemExit("the download does not match its sha256")

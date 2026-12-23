@@ -1,7 +1,7 @@
-name: Build Ball x Pit
+name: Build Ball x Pit DS
 on:
   push:
-    branches: [ball-x-pit]
+    branches: [ball-x-pit-ds]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,13 +17,13 @@ jobs:
             6.0.x
       - run: python3 mod/fetch_loader.py
       - run: dotnet build mod/PitDeck/PitDeck.csproj -c Release -o out
-      - run: cp out/PitDeck.dll packages/ball-x-pit/game/BepInEx/plugins/PitDeck/
+      - run: cp out/PitDeck.dll packages/ball-x-pit-ds/game/BepInEx/plugins/PitDeck/
       - run: dotnet run --project mod/BootCheck -c Release -- loader/BepInEx/core
       - run: dotnet build mod/PitBoot/PitBoot.csproj -c Release -o out-boot
-      - run: mkdir -p packages/ball-x-pit/game/BepInEx/core && cp out-boot/PitBoot.dll packages/ball-x-pit/game/BepInEx/core/
-      - run: python3 tools/pack.py packages/ball-x-pit
+      - run: mkdir -p packages/ball-x-pit-ds/game/BepInEx/core && cp out-boot/PitBoot.dll packages/ball-x-pit-ds/game/BepInEx/core/
+      - run: python3 tools/pack.py packages/ball-x-pit-ds
       - uses: actions/upload-artifact@v4
         with:
-          name: ball-x-pit-companion
+          name: ball-x-pit-ds
           path: dist/*.ddcompanion
           if-no-files-found: error

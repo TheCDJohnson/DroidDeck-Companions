@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "id": "ball-x-pit",
-  "name": "Ball x Pit Evolutions",
-  "version": "0.1.2",
+  "id": "ball-x-pit-ds",
+  "name": "Ball x Pit DS",
+  "version": "0.1.3",
   "author": "CD's Retro Corner",
   "description": "Your run's health, XP, gold and damage, the evolutions you can make right now, the full recipe guide and your unlocks, drawn with the game's own icons.",
   "games": [{ "steam": 2062430 }],

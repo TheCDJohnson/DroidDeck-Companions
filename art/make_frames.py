@@ -3,7 +3,7 @@
 import math, pathlib
 from PIL import Image
 
-OUT = pathlib.Path(__file__).resolve().parents[1] / "packages/ball-x-pit/page/ui"
+OUT = pathlib.Path(__file__).resolve().parents[1] / "packages/ball-x-pit-ds/page/ui"
 h = lambda s, a=255: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
 CLEAR = (0, 0, 0, 0)
 
