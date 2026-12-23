@@ -1,0 +1,50 @@
+name: Build Slay the Spire 2 DS
+on:
+  push:
+    branches: [slay-the-spire-2-ds]
+    tags: ["slay-the-spire-2-ds-*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: node packages/slay-the-spire-2-ds/preview/route.test.js
+      - run: dotnet build mod/SpireDeck/SpireDeck.csproj -c Release -o out
+      - run: cp out/SpireDeck.dll packages/slay-the-spire-2-ds/game/mods/SpireDeck/
+      - run: python3 tools/pack.py packages/slay-the-spire-2-ds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slay-the-spire-2-ds
+          path: dist/*.ddcompanion
+          if-no-files-found: error
+  # A tag named slay-the-spire-2-ds-<version> publishes that build as a release.
+  release:
+    if: startsWith(github.ref, 'refs/tags/slay-the-spire-2-ds-')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: slay-the-spire-2-ds
+          path: dist
+      - run: test -f "dist/$GITHUB_REF_NAME.ddcompanion"
+      # The release may already exist: making one on the website is what creates the tag there.
+      - run: |
+          file="dist/$GITHUB_REF_NAME.ddcompanion"; notes=packages/slay-the-spire-2-ds/RELEASE.md
+          if body=$(gh release view "$GITHUB_REF_NAME" --json body -q .body); then
+            gh release upload "$GITHUB_REF_NAME" "$file"
+            if [ -z "$body" ]; then gh release edit "$GITHUB_REF_NAME" --notes-file "$notes"; fi
+          else
+            gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --title "Slay the Spire 2 DS ${GITHUB_REF_NAME#slay-the-spire-2-ds-}" --notes-file "$notes"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

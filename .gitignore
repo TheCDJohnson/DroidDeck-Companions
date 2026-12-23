@@ -1,2 +1,6 @@
 __pycache__/
 dist/
+bin/
+obj/
+out/
+packages/*/game/mods/SpireDeck/SpireDeck.dll

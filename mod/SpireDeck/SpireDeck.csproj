@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>SpireDeck</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The game brings its own GodotSharp and sts2; neither is copied next to the mod. -->
+    <PackageReference Include="GodotSharp" Version="4.5.0" ExcludeAssets="runtime" />
+    <ProjectReference Include="../sts2-stub/sts2.csproj" Private="false" />
+  </ItemGroup>
+</Project>

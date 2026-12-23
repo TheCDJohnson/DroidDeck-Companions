@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Slay the Spire 2 DS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/droiddeck/bridge.js"></script>
+</head>
+<body>
+  <header>
+    <div id="vitals"></div>
+    <nav role="tablist">
+      <button role="tab" data-tab="fight">Battle</button>
+      <button role="tab" data-tab="map">Map</button>
+      <button role="tab" data-tab="deck">Deck</button>
+      <button role="tab" data-tab="relics">Relics</button>
+    </nav>
+  </header>
+  <main>
+    <section id="fight" hidden>
+      <div id="foes"></div>
+      <div id="mid">
+        <div id="you"></div>
+        <div id="effects"></div>
+      </div>
+      <div id="table">
+        <div id="left"></div>
+        <div id="hand"></div>
+        <div id="right"></div>
+      </div>
+    </section>
+    <section id="map" hidden>
+      <div id="chart"><canvas id="canvas"></canvas></div>
+      <aside id="route"></aside>
+    </section>
+    <section id="deck" class="scroll" hidden></section>
+    <section id="relics" class="scroll" hidden></section>
+    <section id="empty" hidden><h1></h1><p></p></section>
+  </main>
+  <div id="sheet" hidden></div>
+  <script src="route.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

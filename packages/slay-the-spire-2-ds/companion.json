@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "slay-the-spire-2-ds",
+  "name": "Slay the Spire 2 DS",
+  "version": "0.1.0",
+  "author": "CD's Retro Corner",
+  "description": "In a fight: your hand, piles, energy, incoming damage and what every status effect means. Between fights: the act's map with a suggested route for your health and gold, drawn with the game's own map and icons.",
+  "games": [{ "steam": 2868840 }],
+  "page": "page/index.html",
+  "link": { "listen": "tcp://127.0.0.1:27431", "framing": "lines", "token": true },
+  "install": {
+    "files": [
+      { "from": "game/mods/SpireDeck", "to": "mods/SpireDeck" }
+    ]
+  },
+  "permissions": ["commands"]
+}
