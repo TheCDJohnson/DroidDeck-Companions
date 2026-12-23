@@ -54,6 +54,7 @@ main > section { position: absolute; inset: 0; }
 
 #mid { flex: 1; min-height: 0; display: flex; gap: 5px; }
 #you { flex: 0 0 172px; display: flex; flex-direction: column; gap: 5px; padding: 7px 8px; background: var(--panel); border-radius: 6px; overflow-y: auto; }
+#you > * { flex: none; }
 #you .line { justify-content: space-between; min-height: 0; flex-wrap: nowrap; }
 .shield { color: var(--blue); }
 .verdict { padding: 5px 8px; border-radius: 5px; background: var(--raised); line-height: 1.25; }
@@ -83,7 +84,7 @@ main > section { position: absolute; inset: 0; }
 .card { --c: #62717a; position: relative; flex: 0 1 112px; min-width: 0; display: flex; }
 .card > div { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; background: #26302f; border: 2px solid var(--c); border-radius: 7px; overflow: hidden; }
 .card.Attack { --c: #b8483a; } .card.Skill { --c: #3f8b76; } .card.Power { --c: #4a78b8; } .card.Curse { --c: #7a4a90; }
-.card h2 { padding: 2px 4px 2px 24px; font-size: 12px; line-height: 15px; height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--c); }
+.card h2 { padding: 2px 4px 2px 24px; font-size: 12px; line-height: 13px; flex: none; min-height: 20px; max-height: 31px; overflow: hidden; overflow-wrap: anywhere; background: var(--c); }
 .card.up h2 { color: #b6f58e; }
 .card .art { flex: none; height: 52px; background: #10191b center/cover; }
 .card p { padding: 3px 5px; font-size: 11px; line-height: 13px; overflow: hidden; text-align: center; }
@@ -95,7 +96,6 @@ main > section { position: absolute; inset: 0; }
 #hand.many { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
 .many .card p { display: none; }
 .many .card .art { flex: 1; height: auto; min-height: 0; }
-.many .card h2 { height: auto; min-height: 20px; padding-bottom: 3px; white-space: normal; line-height: 13px; max-height: 31px; }
 .card.ready > div { box-shadow: 0 0 0 1px var(--lit); }
 .card.no { filter: brightness(.55) saturate(.6); }
 
