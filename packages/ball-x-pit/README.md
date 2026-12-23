@@ -8,11 +8,11 @@ A bottom-screen companion for BALL x PIT, built on [DroidDeck-Companion-Template
 
 Tap any icon for what it is made from and what it evolves into. Names, recipes and icons are read from the running game, so nothing here lists them by hand and no game art is in this repository.
 
-> **Status:** the page is tested in a desktop browser with sample data. The mod has not been compiled or run in the game yet.
+> **Status:** the mod compiles and the page is tested in a desktop browser with sample data. Neither has been run with the game on a device yet.
 
 ## Build
 
-Push to GitHub: the Build workflow compiles the mod and attaches the `.ddcompanion` to the run. Or, with the .NET 8 SDK:
+The "Build Ball x Pit" workflow compiles the mod and attaches the `.ddcompanion` to each run on the `ball-x-pit` branch. Or, with the .NET 8 SDK:
 
 ```
 python3 mod/fetch_loader.py
