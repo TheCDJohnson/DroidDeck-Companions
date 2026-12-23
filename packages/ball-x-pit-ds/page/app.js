@@ -167,7 +167,7 @@
     for (const [k, v] of [["Level", run.lvl], ["Time", clock(run.time)], ["Kills", short(run.kills)], ["Gold", short(run.gold)], ["Ball DPS", short(run.dps)]])
       facts.append(el("dt", "", k), el("dd", "", String(v)));
     const stats = el("div", "box stats",
-      el("div", "who", run.char ? tile(run.char) : null, el("div", "", el("b", "", run.charName || "In the pit"), el("span", "", run.place || ""))),
+      el("div", "who", run.char ? tile(run.char) : null, el("div", "", el("b", "", run.charName || "In the pit"), el("span", "", (run.place || "").replace(/\s*\{\[.*?\]\}\s*/g, " ").trim()))),
       bar("Health", run.hp, run.maxHp, "#a3262f", "#d8434a"), bar("XP", run.xp, run.maxXp, "#8a4a24", "#d47849"), facts);
 
     const equip = (kind) => {

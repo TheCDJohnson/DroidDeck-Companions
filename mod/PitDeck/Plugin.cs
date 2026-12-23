@@ -24,7 +24,7 @@ namespace PitDeck;
 [BepInPlugin("cdsretrocorner.ballxpit.pitdeck", "PitDeck", Version)]
 public class Plugin : BasePlugin
 {
-    public const string Version = "0.1.3";
+    public const string Version = "0.1.4";
     internal static new ManualLogSource Log;
     internal static Link Link;
 

@@ -27,7 +27,7 @@ mkdir -p packages/ball-x-pit-ds/game/BepInEx/core && cp out-boot/PitBoot.dll pac
 python3 tools/pack.py packages/ball-x-pit-ds
 ```
 
-Then import `dist/ball-x-pit-ds-0.1.3.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
+Then import `dist/ball-x-pit-ds-0.1.4.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
 
 ## First launch
 
