@@ -6,11 +6,15 @@ A bottom-screen companion for Megabonk, built on [DroidDeck-Companion-Template](
 - **Damage**: average DPS over the last 60 seconds, a bar for each of those seconds, and how much each weapon and item adds. Paused time and upgrade screens do not count.
 - **Character**: portrait, passive, stats, weapons, tomes and items. Tap one for its description.
 
-The map, icons, names and descriptions are copied from the running game. No game art is in this repository; the lettering and frames are original work in the style of the game's menus.
+The map, icons, names and descriptions are copied from the running game. The package carries no game art; the lettering and frames are original work in the style of the game's menus.
 
 > **Status:** tested with the real game on an AYN Thor.
 
 The mod changes no stat, enemy, score or save. For a few frames per stage it hides the game's map icons while it copies the map. It is still a mod: turn off **Upload score to Leaderboards** in the game's settings before playing with it.
+
+<img src="../../screenshots/megabonk-ds.png" width="480" alt="Megabonk on the top screen, the live map on the bottom">
+
+On an AYN Thor: Megabonk above, the companion's map below.
 
 ## Build
 
