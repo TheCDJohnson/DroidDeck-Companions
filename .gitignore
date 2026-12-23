@@ -4,3 +4,5 @@ bin/
 obj/
 loader/
 packages/*/game/BepInEx/plugins/PitDeck/PitDeck.dll
+out-boot/
+packages/*/game/BepInEx/core/

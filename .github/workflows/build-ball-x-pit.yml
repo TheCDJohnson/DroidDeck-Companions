@@ -12,10 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: "8.0.x"
+          dotnet-version: |
+            8.0.x
+            6.0.x
       - run: python3 mod/fetch_loader.py
       - run: dotnet build mod/PitDeck/PitDeck.csproj -c Release -o out
       - run: cp out/PitDeck.dll packages/ball-x-pit/game/BepInEx/plugins/PitDeck/
+      - run: dotnet run --project mod/BootCheck -c Release -- loader/BepInEx/core
+      - run: dotnet build mod/PitBoot/PitBoot.csproj -c Release -o out-boot
+      - run: mkdir -p packages/ball-x-pit/game/BepInEx/core && cp out-boot/PitBoot.dll packages/ball-x-pit/game/BepInEx/core/
       - run: python3 tools/pack.py packages/ball-x-pit
       - uses: actions/upload-artifact@v4
         with:

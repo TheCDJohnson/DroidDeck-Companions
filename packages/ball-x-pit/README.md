@@ -8,7 +8,7 @@ A bottom-screen companion for BALL x PIT, built on [DroidDeck-Companion-Template
 
 Tap any icon for what it is made from and what it evolves into. Names, recipes and icons are read from the running game, so nothing here lists them by hand and no game art is in this repository.
 
-> **Status:** the mod compiles and the page is tested in a desktop browser with sample data. Neither has been run with the game on a device yet.
+> **Status:** tested with the real game on an AYN Thor. 0.1.2 adds a fix for a freeze on the first launch, taken from the Megabonk companion.
 
 ## Build
 
@@ -18,14 +18,16 @@ The "Build Ball x Pit" workflow compiles the mod and attaches the `.ddcompanion`
 python3 mod/fetch_loader.py
 dotnet build mod/PitDeck/PitDeck.csproj -c Release -o out
 cp out/PitDeck.dll packages/ball-x-pit/game/BepInEx/plugins/PitDeck/
+dotnet build mod/PitBoot/PitBoot.csproj -c Release -o out-boot
+mkdir -p packages/ball-x-pit/game/BepInEx/core && cp out-boot/PitBoot.dll packages/ball-x-pit/game/BepInEx/core/
 python3 tools/pack.py packages/ball-x-pit
 ```
 
-Then import `dist/ball-x-pit-0.1.1.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
+Then import `dist/ball-x-pit-0.1.2.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
 
 ## First launch
 
-Turning it on downloads the BepInEx 6 mod loader (34 MB). On the first game launch, and again after a game update, BepInEx spends a while reading the game before it starts. The package's `BepInEx.cfg` skips the heaviest parts of that (rebuilding unused Unity functions, scanning the game binary) and `companion.json` sets cautious emulator and .NET options, because the full setup crashed on a handheld. Mods that need those Unity functions may not work next to this package.
+Turning it on downloads the BepInEx 6 mod loader (34 MB). On the first game launch, and again after a game update, BepInEx spends a while reading the game before it starts. The package's `BepInEx.cfg` skips the heaviest parts of that (rebuilding unused Unity functions, scanning the game binary) and `companion.json` sets cautious emulator and .NET options, because the full setup crashed on a handheld. Mods that need those Unity functions may not work next to this package. BepInEx is started through `PitBoot.dll`, which makes it write its files on one thread; with several, the first launch can freeze at "Writing assemblies...".
 
 If the page stays on "Waiting", look at `BepInEx/LogOutput.log` in the game folder; lines from this mod say `PitDeck`, and it names any game class or field it could not find.
 
@@ -42,6 +44,7 @@ Turning the package off removes the files it installed. BepInEx's generated `pit
 | `packages/ball-x-pit/` | The package: manifest, page, files for the game folder |
 | `art/` | Scripts that draw the page's pixel font and frames, original work in the style of the game's menus |
 | `mod/PitDeck/` | The BepInEx 6 plugin. It reads game classes by name, so it builds without game files |
+| `mod/PitBoot/` | Starts BepInEx with its parallel work held to one thread; `mod/BootCheck/` tests that during the build |
 | `mod/stubs/` | Compile-time stand-ins for a few Unity calls. Pass `-p:GameDir=...` to build against the real ones |
 
 Port 27420. Credits are in `packages/ball-x-pit/game/THIRD-PARTY.txt`. MIT licensed.

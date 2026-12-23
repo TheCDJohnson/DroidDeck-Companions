@@ -2,7 +2,7 @@
   "format": 1,
   "id": "ball-x-pit",
   "name": "Ball x Pit Evolutions",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "CD's Retro Corner",
   "description": "Your run's health, XP, gold and damage, the evolutions you can make right now, the full recipe guide and your unlocks, drawn with the game's own icons.",
   "games": [{ "steam": 2062430 }],
@@ -12,6 +12,7 @@
     "files": [
       { "from": "game/winhttp.dll", "to": "winhttp.dll" },
       { "from": "game/doorstop_config.ini", "to": "doorstop_config.ini" },
+      { "from": "game/BepInEx/core/PitBoot.dll", "to": "BepInEx/core/PitBoot.dll" },
       { "from": "game/BepInEx/plugins/PitDeck", "to": "BepInEx/plugins/PitDeck" },
       { "from": "game/BepInEx/config/BepInEx.cfg", "to": "BepInEx/config/BepInEx.cfg" }
     ],
