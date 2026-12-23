@@ -12,6 +12,9 @@ internal static class MapView
 {
     static string _mark;
     static double _full;
+    static int _drawnFor;
+    static readonly Dictionary<string, Control> Drawn = new();   // "col,row" -> the scene's node for that room
+    static Node _ground;
 
     public static void Forget() => _mark = null;
 
@@ -27,18 +30,14 @@ internal static class MapView
         var screen = Game.Static("Nodes.Screens.Map.NMapScreen", "Instance") as Control;
         if (!Game.Alive(screen)) screen = null;
         var mark = string.Join("|", System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(map), been.Count, screen != null, Game.Get(screen, "IsOpen"));
-        if (mark == _mark && now < _full) return;
+        if (mark == _mark && (now < _full || Fight.On)) return;
         _mark = mark;
         _full = now + 3;
 
         var act = Game.Get(run, "Act");
         // The scene holds one node per room; it knows the room's place, picture and whether it can be entered now.
-        var drawn = new Dictionary<string, Control>();
-        Control board = null;
-        if (screen != null)
-            foreach (var node in Game.Tree(screen))
-                if (node is Control c && Game.IsA(c, "NMapPoint") && Game.Get(c, "Point") is { } point) { drawn[Key(Game.Get(point, "coord"))] = c; board ??= c.GetParent() as Control; }
-        var home = board?.GetGlobalTransform().AffineInverse() ?? Transform2D.Identity;
+        Find(screen, System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(map));
+        var home = (Drawn.Values.FirstOrDefault()?.GetParent() as Control)?.GetGlobalTransform().AffineInverse() ?? Transform2D.Identity;
 
         var rooms = new Dictionary<string, object>();
         foreach (var p in Game.List(Game.Call(map, "GetAllMapPoints"))) rooms[Key(Game.Get(p, "coord"))] = p;
@@ -51,7 +50,7 @@ internal static class MapView
         foreach (var (key, room) in rooms)
         {
             var type = Game.Get(room, "PointType")?.ToString() ?? "Unknown";
-            drawn.TryGetValue(key, out var control);
+            Drawn.TryGetValue(key, out var control);
             var at = control == null ? (Vector2?)null : home * (control.GetGlobalTransform() * (control.Size / 2));
             if (control != null && Game.Get(control, "State")?.ToString() == "Travelable") next.Add(At(Game.Get(room, "coord")));
             var boss = type != "Boss" ? null : Game.Get(act, ReferenceEquals(room, second) ? "SecondBossEncounter" : "BossEncounter");
@@ -63,8 +62,24 @@ internal static class MapView
         }
         Send("MAP", Map(("on", true), ("act", Game.Int(Game.Get(run, "CurrentActIndex"))), ("nodes", nodes),
             ("been", been.Select(c => (object)At(c)).ToList()), ("next", next),
-            ("bg", Ground(screen, home, act)),
+            ("bg", Ground(home, act)),
             ("paper", Hex(act, "MapBgColor")), ("ink", Hex(act, "MapUntraveledColor")), ("walked", Hex(act, "MapTraveledColor"))));
+    }
+
+    /// <summary>Looks through the map's scene once per map; it holds thousands of nodes, most of them dots on the paths.</summary>
+    static void Find(Control screen, int map)
+    {
+        if (screen == null) { Drawn.Clear(); _ground = null; _drawnFor = 0; return; }
+        if (_drawnFor == map && Drawn.Count > 0 && Drawn.Values.All(Game.Alive)) return;
+        Drawn.Clear();
+        _ground = null;
+        foreach (var node in Game.Tree(screen))
+        {
+            if (node is not Control c) continue;
+            if (Game.IsA(c, "NMapPoint")) { if (Game.Get(c, "Point") is { } point) Drawn[Key(Game.Get(point, "coord"))] = c; }
+            else if (Game.IsA(c, "NMapBg")) _ground = c;
+        }
+        _drawnFor = map;
     }
 
     static string Hex(object act, string name) => Game.Get(act, name) is Color c ? "#" + c.ToHtml(false) : null;
@@ -102,13 +117,12 @@ internal static class MapView
     }
 
     /// <summary>The map's background pieces, placed as on the game's own screen, or without a place if they were not found there.</summary>
-    static List<object> Ground(Control screen, Transform2D home, object act)
+    static List<object> Ground(Transform2D home, object act)
     {
         var pieces = new List<object>();
         var id = "ground:" + Game.Id(act) + ":";
-        var scene = screen == null ? null : Game.Tree(screen).FirstOrDefault(n => Game.IsA(n, "NMapBg"));
-        if (scene != null)
-            foreach (var rect in Game.Tree(scene).OfType<TextureRect>().Where(t => t.Texture != null && t.Visible && t.Size.X > 200))
+        if (Game.Alive(_ground))
+            foreach (var rect in Game.Tree(_ground).OfType<TextureRect>().Where(t => t.Texture != null && t.Visible && t.Size.X > 200))
             {
                 var from = home * (rect.GetGlobalTransform() * Vector2.Zero);
                 var to = home * (rect.GetGlobalTransform() * rect.Size);

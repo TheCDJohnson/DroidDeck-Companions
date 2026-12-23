@@ -97,8 +97,8 @@
     const hurt = Math.max(0, fight.incoming - fight.block), dead = hurt >= fight.hp;
     const pets = (fight.pets || []).filter((p) => p.hp > 0).map((p) => plain(p.n));
     return el("div", "verdict" + (dead ? " dead" : hurt ? " bad" : ""),
-      el("b", "", dead ? "Lethal: " + hurt + " damage" : hurt ? "You lose " + hurt + " HP" : "Fully blocked"),
-      el("small", "", fight.incoming + " incoming" + (hurt && fight.block ? ", " + fight.block + " blocked" : "") + (hurt && pets.length ? "; " + pets.join(", ") + " may take some" : "")));
+      el("b", "", dead ? "Lethal: -" + hurt + " HP" : hurt ? "Taking " + hurt + " HP" : "Fully blocked"),
+      el("small", "", fight.incoming + " incoming" + (hurt && pets.length ? "; " + pets.join(", ") + " may take some" : "")));
   }
 
   function foe(f) {
@@ -112,17 +112,13 @@
       bar(f.hp, f.maxHp, f.block ? "guard" : ""));
   }
 
-  function tip(t, key) {
-    const row = el("div", "tip", icon(t.i, t.n, t.a, t.t), el("div", "", el("b", "", rich(t.n)), el("p", "", rich(t.d))));
-    if (key) row.dataset.key = key;
-    return row;
-  }
+  const tip = (t) => el("div", "tip", icon(t.i, t.n, t.a, t.t), el("div", "", el("b", "", rich(t.n)), el("p", "", rich(t.d))));
 
   /** Every status effect on screen, once each, grouped by who carries it. */
   function effects() {
     const kids = [], mine = fight.powers || [];
     kids.push(el("h3", "", "On you"));
-    if (mine.length) kids.push(...mine.map((p) => tip(p, p.id))); else kids.push(el("p", "quiet", "No status effects."));
+    if (mine.length) kids.push(...mine.map((p) => tip(p))); else kids.push(el("p", "quiet", "No status effects."));
     const seen = new Map();
     for (const f of fight.enemies || []) for (const p of f.powers || []) {
       // Two enemies with the same effect at the same strength share a line.
@@ -132,7 +128,7 @@
     }
     if (seen.size) {
       kids.push(el("h3", "", "On enemies"));
-      for (const { p, on } of seen.values()) { const row = tip(p, p.id); row.lastChild.append(el("p", "quiet", [...new Set(on)].join(", "))); kids.push(row); }
+      for (const { p, on } of seen.values()) { const row = tip(p); row.lastChild.append(el("p", "quiet", [...new Set(on)].join(", "))); kids.push(row); }
     }
     const plans = new Map();
     for (const f of fight.enemies || []) for (const i of f.intents || []) if (i.d && !plans.has(i.t + i.d)) plans.set(i.t + i.d, i);
@@ -152,10 +148,9 @@
     const scrolled = $("effects").scrollTop;
     $("foes").replaceChildren(...(fight.enemies || []).map(foe));
     $("you").replaceChildren(...[
-      verdict(),
-      el("div", "line", el("b", "", "Round " + fight.round), fight.block ? el("b", "shield", "Block " + fight.block) : null),
       bar(fight.hp, fight.maxHp, fight.block ? "guard" : ""),
-      (fight.powers || []).length ? el("div", "mini", fight.powers.map((p) => button("", () => showTip(p.id), icon(p.i, p.n, p.a, p.t)))) : null,
+      el("div", "line", el("b", "", "Round " + fight.round), fight.block ? el("b", "shield", "Block " + fight.block) : null),
+      verdict(),
       fight.slots ? el("div", "mini", fight.orbs.map((o) => button("", () => sheet(tip(o)), icon(o.i, o.n, o.a))), el("span", "quiet", fight.orbs.length + "/" + fight.slots + " orbs")) : null,
       ...(fight.pets || []).map((p) => el("div", "", el("b", "", rich(p.n)), bar(p.hp, p.maxHp))),
       (run.potions || []).length ? el("div", "mini", run.potions.map((p) => button("", () => sheet(tip(p)), icon(p.i, p.n)))) : null,
@@ -167,21 +162,11 @@
       ...(fight.stars !== undefined ? [el("div", "quiet", "Stars " + fight.stars)] : []), pile("draw"));
     $("right").replaceChildren(pile("exhaust"), pile("discard"));
     $("hand").replaceChildren(...(fight.hand || []).map(card));
-    // A full hand overlaps like the game's does; the last card always shows whole.
-    const room = $("hand").clientWidth, n = (fight.hand || []).length, wide = Math.min(112, Math.max(86, n ? room / n - 4 : 0));
-    $("hand").style.setProperty("--w", wide + "px");
-    const last = $("hand").lastElementChild;
-    for (const c of $("hand").children) c.style.flexBasis = wide + 4 + "px";
-    if (last) last.style.flexShrink = "0";
+    // Up to five cards show in full. More than that go in two rows of name and picture; a tap has the text.
+    const n = (fight.hand || []).length;
+    $("hand").classList.toggle("many", n > 5);
+    $("hand").style.setProperty("--n", Math.ceil(n / 2));
   }
-  function showTip(id) {
-    for (const row of $("effects").querySelectorAll(".tip")) {
-      const hit = row.dataset.key === id;
-      row.classList.toggle("hit", hit);
-      if (hit) row.scrollIntoView({ block: "nearest" });
-    }
-  }
-
   // ---- sheets ----
 
   function sheet(...kids) {
@@ -331,13 +316,13 @@
       el("h2", "", way === plan.best ? "Suggested route" : "Your pick"),
       el("ul", "", (why.length ? why : [{ t: way.steps[0].t, s: "The best mix of rewards and health on the way to the boss." }]).map((r) => el("li", "", roomIcon(r.t), el("span", "", r.s)))),
       modes,
-      el("div", "steps", way.steps.map((s) => roomIcon(s.t))),
+      el("div", "steps", way.steps.map((s) => icon((nodeAt([s.c, s.r]) || {}).i, (ROOMS[s.t] || [s.t])[1]))),
       el("p", "quiet", "About " + Math.round(way.hp * 100) + "% HP at the boss, by estimate."),
       plan.choices.length > 1 ? el("h2", "", "Next room") : null,
       ...(plan.choices.length > 1 ? plan.choices.map((c) => {
-        const s = c.steps[0];
+        const s = c.steps[0], left = plan.choices.filter((o) => o.steps[0].c < s.c).length, side = left === 0 ? "Left" : left === plan.choices.length - 1 ? "Right" : "Middle";
         const b = button("choice" + (c === way ? " best" : ""), () => { picked = c === plan.best ? null : [s.c, s.r]; drawRoute(); redraw(); }, roomIcon(s.t),
-          el("span", "", el("b", "", (ROOMS[s.t] || [s.t])[0] + (c === plan.best ? " (suggested)" : "")), count(c)));
+          el("span", "", el("b", "", side + ": " + (ROOMS[s.t] || [s.t])[0]), count(c)));
         return b;
       }) : []),
       pins.length ? button("clear", () => { pins = []; replan(); drawRoute(); redraw(); }, plan.pinsFit === false ? "Pins are out of reach. Clear them" : "Clear pins") : el("p", "quiet", "Tap a room on the map to route through it."),

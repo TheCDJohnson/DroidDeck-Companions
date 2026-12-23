@@ -74,7 +74,7 @@ internal static class Game
     public static object CallStatic(string type, string name, params object[] args) => Type(type) is { } t ? Invoke(t, null, name, args, out _) : null;
 
     /// <summary>Calls the first overload that takes these arguments. Parameters left over get their default; out parameters come back in <paramref name="passed"/>.</summary>
-    public static object Invoke(Type type, object target, string name, object[] args, out object[] passed)
+    public static object Invoke(Type type, object target, string name, object[] args, out object[] passed, bool wantsOut = false)
     {
         passed = null;
         if (!Methods.TryGetValue((type, name), out var candidates))
@@ -86,7 +86,7 @@ internal static class Game
         foreach (var method in candidates)
         {
             var ps = method.GetParameters();
-            if (ps.Length < args.Length) continue;
+            if (ps.Length < args.Length || wantsOut && !ps.Any(p => p.IsOut)) continue;
             bool fits = true;
             for (int i = 0; i < ps.Length && fits; i++)
                 fits = i < args.Length ? args[i] == null ? !ps[i].ParameterType.IsValueType : ps[i].ParameterType.IsInstanceOfType(args[i]) : ps[i].IsOut || ps[i].HasDefaultValue;

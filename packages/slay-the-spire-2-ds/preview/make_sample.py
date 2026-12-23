@@ -100,21 +100,27 @@ relics = [{"id": "r%d" % i, "n": n, "d": d, "i": pic("relic:%d" % i, shape(k, c)
     ("Brass Compass", "Start each fight with [blue]1[/blue] extra card.", "disc", "#c89a4a", None), ("Tally Stick", "Every [blue]10[/blue] attacks, gain [blue]1[/blue] energy.", "square", "#8a6a4a", 7)])]
 potions = [{"id": "p", "n": "Cloudy Flask", "d": f"Gain [blue]12[/blue] {B}.", "i": pic("potion:p", shape("drop", "#5fb0c0"))}]
 
-r = random.Random(11)
-rooms = {(3, 0): ["Ancient", set()], (3, 16): ["Boss", set()]}
-kinds = ["Monster"] * 5 + ["Unknown"] * 4 + ["Elite", "RestSite", "RestSite", "Shop"]
-for _ in range(6):
-    before, c = (3, 0), r.randrange(7)
-    for row in range(1, 16):
-        t = "Monster" if row == 1 else "Treasure" if row == 8 else "RestSite" if row == 15 else r.choice([k for k in kinds if row > 4 or k in ("Monster", "Unknown", "Shop")])
-        rooms.setdefault((c, row), [t, set()])
-        rooms[before][1].add((c, row))
-        before, c = (c, row), max(0, min(6, c + r.randrange(-1, 2)))
-    rooms[before][1].add((3, 16))
-been, at = [[3, 0]], (3, 0)
-for _ in range(5):
-    at = max(sorted(rooms[at][1]), key=lambda p: len(rooms[p][1]))   # stop at a fork, so there is something to choose
-    been.append(list(at))
+def journey(seed):
+    r = random.Random(seed)
+    rooms = {(3, 0): ["Ancient", set()], (3, 16): ["Boss", set()]}
+    kinds = ["Monster"] * 5 + ["Unknown"] * 4 + ["Elite", "RestSite", "RestSite", "Shop"]
+    for _ in range(6):
+        before, c = (3, 0), r.randrange(7)
+        for row in range(1, 16):
+            t = "Monster" if row == 1 else "Treasure" if row == 8 else "RestSite" if row == 15 else r.choice([k for k in kinds if row > 4 or k in ("Monster", "Unknown", "Shop")])
+            rooms.setdefault((c, row), [t, set()])
+            rooms[before][1].add((c, row))
+            before, c = (c, row), max(0, min(6, c + r.randrange(-1, 2)))
+        rooms[before][1].add((3, 16))
+    been, at = [[3, 0]], (3, 0)
+    for _ in range(5):
+        at = max(sorted(rooms[at][1]), key=lambda p: len(rooms[p][1]))
+        been.append(list(at))
+    return r, rooms, been, at
+
+
+# The first seed that stops at a fork, so there is something to choose.
+r, rooms, been, at = next(j for j in map(journey, range(99)) if len(j[1][j[3]][1]) > 2)
 nodes = [{"c": c, "r": w, "t": t, "x": 200 + c * 150 + r.randrange(-22, 23) * (0 < w < 16), "y": 2300 - w * 140 + r.randrange(-18, 19), "ch": [list(p) for p in sorted(ch)],
           "i": "map:" + ("boss:SAMPLE" if t == "Boss" else t), **({"n": "The Placeholder"} if t == "Boss" else {})} for (c, w), (t, ch) in rooms.items()]
 run = {"on": True, "name": "Sample", "hp": 31, "maxHp": 80, "gold": 157, "floor": 5, "act": 0, "slots": 3, "relics": relics, "potions": potions, "pics": top}

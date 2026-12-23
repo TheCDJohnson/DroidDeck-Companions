@@ -9,9 +9,11 @@ namespace SpireDeck;
 /// <summary>The run outside a fight: health, gold, floor, relics, potions and the deck.</summary>
 internal static class RunView
 {
-    static string _deck;
+    static string _deck, _belongings;
+    static object _relics, _potions;
+    static int _turns;
 
-    public static void Forget() => _deck = null;
+    public static void Forget() => _deck = _belongings = null;
 
     public static object Current()
     {
@@ -35,6 +37,16 @@ internal static class RunView
         if (player == null) { _deck = null; Send("RUN", Map(("on", false))); return; }
         var me = Game.Get(player, "Creature");
         var who = Game.Get(player, "Character");
+        // Texts take time to build, so relics and potions are read again when one changed, and every few seconds.
+        var belongings = string.Join("|", Game.List(Game.Get(player, "Relics")).Select(r => RuntimeHelpers.GetHashCode(r) + ":" + Game.Get(r, "DisplayAmount"))
+            .Concat(Game.List(Game.Get(player, "PotionSlots")).Select(p => RuntimeHelpers.GetHashCode(p).ToString())));
+        if (belongings != _belongings || ++_turns >= 12)
+        {
+            _belongings = belongings;
+            _turns = 0;
+            _relics = Describe.Relics(player);
+            _potions = Describe.Potions(player);
+        }
         var energy = Game.Get(who, "CardPool.EnergyColorName", false) as string;
         Send("RUN", Map(
             ("on", true), ("name", Describe.Rich(Game.Get(who, "Title"))),
@@ -42,7 +54,7 @@ internal static class RunView
             ("floor", Game.Int(Game.Get(run, "TotalFloor"))), ("act", Game.Int(Game.Get(run, "CurrentActIndex"))), ("actName", Describe.Rich(Game.Get(run, "Act.Title"))),
             ("asc", Game.Int(Game.Get(run, "AscensionLevel", false))),
             ("slots", Game.Int(Game.Get(player, "MaxPotionCount"))),
-            ("relics", Describe.Relics(player)), ("potions", Describe.Potions(player)),
+            ("relics", _relics), ("potions", _potions),
             ("pics", Map(
                 ("me", Pictures.Want("who:" + Game.Id(who), () => Game.Get(who, "IconTexture", false) as Texture2D ?? Pictures.Load(Game.Get(who, "IconTexturePath", false) as string))),
                 ("energy", energy == null ? null : Pictures.WantPath("images/atlases/ui_atlas.sprites/card/energy_" + energy + ".tres", 80)),

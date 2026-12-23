@@ -48,7 +48,7 @@ internal static class Describe
     /// <summary>Why a card in hand cannot be played now, or null when it can.</summary>
     static string Unplayable(object card)
     {
-        Game.Invoke(card.GetType(), card, "CanPlay", Array.Empty<object>(), out var passed);
+        Game.Invoke(card.GetType(), card, "CanPlay", Array.Empty<object>(), out var passed, wantsOut: true);   // the overload that says why
         var why = passed?.FirstOrDefault(p => p is Enum)?.ToString();
         return why is null or "None" ? null : why;
     }
