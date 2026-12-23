@@ -3,7 +3,7 @@
 import hashlib, io, json, pathlib, urllib.request, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-item = json.loads((ROOT / "packages/megabonk/companion.json").read_text())["install"]["downloads"][0]
+item = json.loads((ROOT / "packages/megabonk-ds/companion.json").read_text())["install"]["downloads"][0]
 blob = urllib.request.urlopen(urllib.request.Request(item["url"], headers={"User-Agent": "Mozilla/5.0"})).read()
 if hashlib.sha256(blob).hexdigest() != item["sha256"]:
     raise SystemExit("the download does not match its sha256")

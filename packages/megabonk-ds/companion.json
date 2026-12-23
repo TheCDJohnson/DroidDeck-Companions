@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "id": "megabonk",
-  "name": "Megabonk Map and Damage",
-  "version": "0.1.1",
+  "id": "megabonk-ds",
+  "name": "Megabonk DS",
+  "version": "0.1.2",
   "author": "CD's Retro Corner",
   "description": "A big map of the stage you can drag, zoom and pin, a damage meter with your average DPS over the last 60 seconds, and your character's stats, weapons, tomes and items, drawn with the game's own map and icons.",
   "games": [{ "steam": 3405340 }],

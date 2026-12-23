@@ -1,4 +1,4 @@
-# Megabonk Map and Damage for DroidDeck
+# Megabonk DS
 
 A bottom-screen companion for Megabonk, built on [DroidDeck-Companion-Template](https://github.com/Droid-Deck/DroidDeck-Companion-Template).
 
@@ -14,18 +14,18 @@ The mod changes no stat, enemy, score or save. For a few frames per stage it hid
 
 ## Build
 
-The "Build Megabonk" workflow compiles the mod and attaches the `.ddcompanion` to each run on the `megabonk` branch. Or, with the .NET 8 SDK:
+The "Build Megabonk DS" workflow compiles the mod and attaches the `.ddcompanion` to each run on the `megabonk-ds` branch. Or, with the .NET 8 SDK:
 
 ```
 python3 mod/fetch_loader.py
 dotnet build mod/BonkDeck/BonkDeck.csproj -c Release -o out
-cp out/BonkDeck.dll packages/megabonk/game/BepInEx/plugins/BonkDeck/
+cp out/BonkDeck.dll packages/megabonk-ds/game/BepInEx/plugins/BonkDeck/
 dotnet build mod/BonkBoot/BonkBoot.csproj -c Release -o out-boot
-mkdir -p packages/megabonk/game/BepInEx/core && cp out-boot/BonkBoot.dll packages/megabonk/game/BepInEx/core/
-python3 tools/pack.py packages/megabonk
+mkdir -p packages/megabonk-ds/game/BepInEx/core && cp out-boot/BonkBoot.dll packages/megabonk-ds/game/BepInEx/core/
+python3 tools/pack.py packages/megabonk-ds
 ```
 
-Then import `dist/megabonk-0.1.1.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
+Then import `dist/megabonk-ds-0.1.2.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
 
 ## First launch
 
@@ -37,6 +37,6 @@ If something is missing, look at `BepInEx/LogOutput.log` in the game folder. Lin
 
 ## Preview
 
-`python3 tools/preview.py packages/megabonk`, then open http://127.0.0.1:8765/. `preview/make_sample.py` rewrites the sample; its map and icons are drawn placeholders.
+`python3 tools/preview.py packages/megabonk-ds`, then open http://127.0.0.1:8765/. `preview/make_sample.py` rewrites the sample; its map and icons are drawn placeholders.
 
 Port 27421. Credits are in `game/THIRD-PARTY.txt`. MIT licensed.

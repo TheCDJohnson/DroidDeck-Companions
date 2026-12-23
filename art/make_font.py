@@ -147,6 +147,6 @@ fb.setupHorizontalHeader(ascent=11 * U, descent=-4 * U)
 fb.setupNameTable({"familyName": "Bonk Companion", "styleName": "Regular"})
 fb.setupOS2(sTypoAscender=11 * U, sTypoDescender=-4 * U, sTypoLineGap=0, usWinAscent=11 * U, usWinDescent=4 * U, sxHeight=7 * U, sCapHeight=10 * U)
 fb.setupPost()
-out = pathlib.Path(__file__).resolve().parents[1] / "packages/megabonk/page/ui/bonk.ttf"
+out = pathlib.Path(__file__).resolve().parents[1] / "packages/megabonk-ds/page/ui/bonk.ttf"
 fb.save(out)
 print(out, len(cmap), "characters")

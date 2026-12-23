@@ -4,7 +4,7 @@ double bone-and-iron lines with a stud in each corner, green title bars, chunky 
 import pathlib
 from PIL import Image
 
-OUT = pathlib.Path(__file__).resolve().parents[1] / "packages/megabonk/page/ui"
+OUT = pathlib.Path(__file__).resolve().parents[1] / "packages/megabonk-ds/page/ui"
 OUT.mkdir(parents=True, exist_ok=True)
 h = lambda s, a=255: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
 PAL = {".": (0, 0, 0, 0), "k": h("0c0c0c"), "w": h("eceadb"), "l": h("a79f92"), "d": h("645552"), "s": h("463c39")}
