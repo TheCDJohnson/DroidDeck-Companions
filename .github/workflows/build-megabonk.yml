@@ -42,6 +42,14 @@ jobs:
           name: megabonk-companion
           path: dist
       - run: test -f "dist/$GITHUB_REF_NAME.ddcompanion"
-      - run: gh release create "$GITHUB_REF_NAME" "dist/$GITHUB_REF_NAME.ddcompanion" --verify-tag --title "Megabonk Map and Damage ${GITHUB_REF_NAME#megabonk-}" --notes-file packages/megabonk/RELEASE.md
+      # The release may already exist: making one on the website is what creates the tag there.
+      - run: |
+          file="dist/$GITHUB_REF_NAME.ddcompanion"; notes=packages/megabonk/RELEASE.md
+          if body=$(gh release view "$GITHUB_REF_NAME" --json body -q .body); then
+            gh release upload "$GITHUB_REF_NAME" "$file"
+            if [ -z "$body" ]; then gh release edit "$GITHUB_REF_NAME" --notes-file "$notes"; fi
+          else
+            gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --title "Megabonk Map and Damage ${GITHUB_REF_NAME#megabonk-}" --notes-file "$notes"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
