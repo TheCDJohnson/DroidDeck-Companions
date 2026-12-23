@@ -4,6 +4,10 @@ A bottom-screen companion for [Queen's Domain](https://store.steampowered.com/ap
 
 **Status:** tested with the real game on an AYN Thor.
 
+<img src="../../screenshots/queens-domain-ds.png" width="480" alt="Queen's Domain on the top screen, the live map and stats on the bottom">
+
+On an AYN Thor: Queen's Domain above, the companion below.
+
 ## How it works
 
 `game/QueensDomainDS` is a read-only [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) Lua mod. It writes the player's state to `state.json` in its own folder up to five times a second, and the page reads that file through DroidDeck's `game-files:read` permission. There is no socket, and the page cannot change the game.
