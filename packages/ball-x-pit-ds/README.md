@@ -6,9 +6,13 @@ A bottom-screen companion for BALL x PIT, built on [DroidDeck-Companion-Template
 - **Evolutions**: every recipe in tiers 1 to 3. Expansion recipes sit on a crimson strip, items you hold a gold border, and results you have never made a gold corner.
 - **Unlocks**: balls, evolutions, characters and passives, with counts and a "Missing only" switch.
 
-Tap any icon for what it is made from and what it evolves into. Names, recipes and icons are read from the running game, so nothing here lists them by hand and no game art is in this repository.
+Tap any icon for what it is made from and what it evolves into. Names, recipes and icons are read from the running game, so nothing here lists them by hand and the package carries no game art.
 
 > **Status:** tested with the real game on an AYN Thor. 0.1.2 adds a fix for a freeze on the first launch, taken from Megabonk DS.
+
+<img src="../../screenshots/ball-x-pit-ds.png" width="480" alt="The Evolutions page showing recipes that use the balls being carried">
+
+The Evolutions page on an AYN Thor during a run, with the game's own icons.
 
 ## Build
 
