@@ -10,9 +10,9 @@ Tap any icon for what it is made from and what it evolves into. Names, recipes a
 
 > **Status:** tested with the real game on an AYN Thor. 0.1.2 adds a fix for a freeze on the first launch, taken from Megabonk DS.
 
-<img src="../../screenshots/ball-x-pit-ds.png" width="480" alt="The Evolutions page showing recipes that use the balls being carried">
+<img src="../../screenshots/ball-x-pit-ds.png" width="480" alt="Ball x Pit on the top screen, the Run page with evolutions ready to make on the bottom">
 
-The Evolutions page on an AYN Thor during a run, with the game's own icons.
+On an AYN Thor: Ball x Pit above, the companion's Run page below.
 
 ## Build
 
