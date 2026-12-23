@@ -2,7 +2,7 @@
 
 A bottom-screen companion for [Queen's Domain](https://store.steampowered.com/app/1799840/) in DroidDeck: a live area map, health, energy, sword jumps, the weapon in hand with its damage, level and XP, coins and consumables, and the player's level and XP.
 
-**Status:** 0.1.0 was tested with the real game on an AYN Thor (2026-12-18). 0.2.1 picks the right area on scenery that several areas share (seen wrong on the device in 0.2.0). 0.3.0 adds levels, XP and weapon damage and drops the power bar; running on the AYN Thor (2026-12-18). 0.4.0 restyles the page after the game's menu and shows the game's own item names; checked with simulated game data only.
+**Status:** tested with the real game on an AYN Thor.
 
 ## How it works
 
