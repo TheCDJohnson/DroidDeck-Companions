@@ -227,12 +227,10 @@ internal static class State
 
         var hud = Game.I("InGameUI");
         long xp = hud != null ? (long)Math.Floor(Math.Max(0f, Game.Float(Game.Get(hud, "_displayedXP")))) : Game.Long(Game.Get(battle, "CurXP"));
-        var who = Game.Call(Game.Get(battle, "CurChar"), "GetInfo");
         return Map(
             ("on", true),
             ("state", Game.Get(Game.I("GameMgr"), "CurState")?.ToString() ?? ""),
-            ("char", who == null ? null : CharId(who)),
-            ("charName", Game.Get(who, "Name") as string),
+            ("chars", Team(Game.Get(battle, "CurChar"))),
             ("place", Name(Game.Get(Game.I("LevelMgr"), "CurLevelInfo"))),
             ("hp", Game.Int(Game.Get(battle, "CurHealth"))),
             ("maxHp", Game.Int(Game.Get(upgrades, "MaxHealth"))),
@@ -244,6 +242,24 @@ internal static class State
             ("gold", Gold(battle)),
             ("dps", total),
             ("items", items));
+    }
+
+    /// <summary>Who is playing: one character, or the two the Matchmaker pairs up.</summary>
+    static List<object> Team(object current)
+    {
+        var infos = new List<object> { Game.Call(current, "GetInfo") };
+        foreach (var type in Game.Each(Game.Get(current, "CombinedTypes")))
+            infos.Add(Game.Each(Game.Get(Game.I("InfoDB"), "Chars")).FirstOrDefault(c => c != null && Equals(Game.Get(c, "Type"), type)));
+
+        var team = new List<object>();
+        var ids = new HashSet<string>();   // the list may name the first character again
+        foreach (var inf in infos)
+        {
+            if (inf == null || !ids.Add(CharId(inf))) continue;
+            team.Add(Map(("id", CharId(inf)), ("n", Game.Get(inf, "Name") as string ?? "")));
+            QueueIcon(CharId(inf), inf);
+        }
+        return team;
     }
 
     static void Equip(List<Dictionary<string, object>> items, Dictionary<string, long> damage, object inst, string kind, Func<object, long> dealt)

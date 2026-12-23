@@ -166,8 +166,12 @@
     const facts = el("dl", "");
     for (const [k, v] of [["Level", run.lvl], ["Time", clock(run.time)], ["Kills", short(run.kills)], ["Gold", short(run.gold)], ["Ball DPS", short(run.dps)]])
       facts.append(el("dt", "", k), el("dd", "", String(v)));
+    const team = (run.chars || []).length ? run.chars : [{ n: "In the pit" }];
+    // The game marks some line breaks in its names as {[x]}.
+    const place = (run.place || "").replace(/\s*\{\[.*?\]\}\s*/g, " ").trim();
     const stats = el("div", "box stats",
-      el("div", "who", run.char ? tile(run.char) : null, el("div", "", el("b", "", run.charName || "In the pit"), el("span", "", (run.place || "").replace(/\s*\{\[.*?\]\}\s*/g, " ").trim()))),
+      ...team.map((c, i) => el("div", "who", c.id ? tile(c.id) : null, el("div", "", el("b", "", c.n), team.length === 1 ? el("span", "", place) : null))),
+      team.length > 1 && place ? el("p", "small place", place) : null,
       bar("Health", run.hp, run.maxHp, "#a3262f", "#d8434a"), bar("XP", run.xp, run.maxXp, "#8a4a24", "#d47849"), facts);
 
     const equip = (kind) => {

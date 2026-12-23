@@ -72,6 +72,7 @@ img { image-rendering: pixelated; }
 /* ---- run ---- */
 .run { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 0 calc(3 * var(--px)); align-items: start; }
 .who { display: flex; gap: calc(4 * var(--px)); align-items: center; margin-bottom: calc(4 * var(--px)); }
+.place { margin: 0 0 calc(4 * var(--px)); overflow-wrap: anywhere; }
 .who > div { min-width: 0; overflow-wrap: anywhere; }
 .who b { display: block; font-weight: normal; color: var(--white); }
 .bar { position: relative; height: calc(16 * var(--px)); margin-top: calc(2 * var(--px)); background: #0e090b; border: var(--px) solid var(--copper); }

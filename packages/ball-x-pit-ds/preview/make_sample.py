@@ -63,7 +63,7 @@ seen = {i["id"]: 1 + hashlib.md5(i["id"].encode()).digest()[5] % 40 for i in ite
 chars = [{"id": "char:" + n, "n": n, "u": bool(u), "lvl": 7 if u else 0, "dlc": 0} for n, u in CHARS]
 gear = [("Burn", "ball", 3, 4210, 126400), ("Light", "ball", 3, 2875, 80310), ("Vampire Lord", "ball", 2, 6140, 98200), ("Iron", "ball", 2, 1320, 40120),
         ("Arrow of Fate", "passive", 2, 310, 6200), ("Full Metal Rapier", "passive", 1, 0, 0)]
-run = {"on": True, "state": "kPlaying", "char": "char:The Falconer", "charName": "The Falconer", "place": "Sample level", "hp": 84, "maxHp": 120,
+run = {"on": True, "state": "kPlaying", "chars": [{"id": "char:" + n, "n": n} for n in ("The Falconer", "The Tunneller")], "place": "Sample level", "hp": 84, "maxHp": 120,
        "xp": 312, "maxXp": 540, "lvl": 14, "time": 512, "kills": 1386, "gold": 742, "dps": 14545,
        "items": [{"id": i, "k": k, "lvl": l, "dmg": m, "dps": d} for i, k, l, d, m in gear]}
 out = [("DB", {"mod": "0.1.0", "items": items}), ("SEEN", seen), ("CHARS", chars), ("RUN", run)]
