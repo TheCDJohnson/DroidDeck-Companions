@@ -21,13 +21,15 @@ cp out/PitDeck.dll packages/ball-x-pit/game/BepInEx/plugins/PitDeck/
 python3 tools/pack.py packages/ball-x-pit
 ```
 
-Then import `dist/ball-x-pit-0.1.0.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
+Then import `dist/ball-x-pit-0.1.1.ddcompanion` in DroidDeck, or use `droiddeckctl companion push`.
 
 ## First launch
 
-Turning it on downloads the BepInEx 6 mod loader (34 MB). The first game launch then takes several minutes and needs internet, while BepInEx reads the game. If the page stays on "Waiting", look at `BepInEx/LogOutput.log` in the game folder; lines from this mod say `PitDeck`, and it names any game class or field it could not find.
+Turning it on downloads the BepInEx 6 mod loader (34 MB). On the first game launch, and again after a game update, BepInEx spends a while reading the game before it starts. The package's `BepInEx.cfg` skips the heaviest parts of that (rebuilding unused Unity functions, scanning the game binary) and `companion.json` sets cautious emulator and .NET options, because the full setup crashed on a handheld. Mods that need those Unity functions may not work next to this package.
 
-Turning the package off removes the files it installed. BepInEx's generated `interop`, `cache` and `config` folders stay behind, unused.
+If the page stays on "Waiting", look at `BepInEx/LogOutput.log` in the game folder; lines from this mod say `PitDeck`, and it names any game class or field it could not find.
+
+Turning the package off removes the files it installed. BepInEx's generated `pitdeck` and `cache` folders stay behind, unused.
 
 ## Preview
 

@@ -2,7 +2,7 @@
   "format": 1,
   "id": "ball-x-pit",
   "name": "Ball x Pit Evolutions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "CD's Retro Corner",
   "description": "Your run's health, XP, gold and damage, the evolutions you can make right now, the full recipe guide and your unlocks, drawn with the game's own icons.",
   "games": [{ "steam": 2062430 }],
@@ -12,7 +12,8 @@
     "files": [
       { "from": "game/winhttp.dll", "to": "winhttp.dll" },
       { "from": "game/doorstop_config.ini", "to": "doorstop_config.ini" },
-      { "from": "game/BepInEx/plugins/PitDeck", "to": "BepInEx/plugins/PitDeck" }
+      { "from": "game/BepInEx/plugins/PitDeck", "to": "BepInEx/plugins/PitDeck" },
+      { "from": "game/BepInEx/config/BepInEx.cfg", "to": "BepInEx/config/BepInEx.cfg" }
     ],
     "downloads": [
       {
@@ -32,7 +33,14 @@
         "ifMissing": "dotnet/coreclr.dll"
       }
     ],
-    "env": { "WINEDLLOVERRIDES": "winhttp=n,b" }
+    "env": {
+      "WINEDLLOVERRIDES": "winhttp=n,b",
+      "FEX_SMCCHECKS": "mtrack",
+      "FEX_MULTIBLOCK": "0",
+      "DOTNET_TieredCompilation": "0",
+      "DOTNET_gcConcurrent": "0",
+      "DOTNET_PROCESSOR_COUNT": "2"
+    }
   },
   "permissions": ["commands"]
 }

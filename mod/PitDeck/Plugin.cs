@@ -24,7 +24,7 @@ namespace PitDeck;
 [BepInPlugin("cdsretrocorner.ballxpit.pitdeck", "PitDeck", Version)]
 public class Plugin : BasePlugin
 {
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
     internal static new ManualLogSource Log;
     internal static Link Link;
 
@@ -39,8 +39,23 @@ public class Plugin : BasePlugin
         }
         if (!int.TryParse(Environment.GetEnvironmentVariable("DROIDDECK_COMPANION_PORT"), out int port)) port = 27420;
         Link = new Link(port, token);
-        AddComponent<Pump>();
+        try { AddComponent<Pump>(); }
+        catch (Exception e)
+        {
+            Log.LogInfo("No component of its own (" + (e.InnerException ?? e).Message + "); following the game's event system instead.");
+            FollowEventSystem();
+        }
         Log.LogInfo($"PitDeck {Version} ready on port {port}.");
+    }
+
+    // Unity's UI runs EventSystem.Update every frame in every scene that has a menu or a HUD.
+    static void FollowEventSystem()
+    {
+        var update = System.Reflection.Assembly.Load("UnityEngine.UI").GetType("UnityEngine.EventSystems.EventSystem")
+            ?.GetMethod("Update", HarmonyLib.AccessTools.all, null, Type.EmptyTypes, null);
+        if (update == null) { Log.LogError("Found nothing to run on; the companion page will stay empty."); return; }
+        new HarmonyLib.Harmony("cdsretrocorner.ballxpit.pitdeck")
+            .Patch(update, postfix: new HarmonyLib.HarmonyMethod(typeof(State), nameof(State.Tick)));
     }
 }
 
@@ -327,7 +342,7 @@ internal static class State
                 var png = sprite ? Icons.Base64(sprite) : null;
                 if (png != null) line = "ICON\t" + Json.Write(Map(("id", id), ("png", png)));
             }
-            catch (Exception e) { Game.WarnOnce("icon", $"Copying the icon of {id} failed: {e.Message}"); }
+            catch (Exception e) { Game.WarnOnce("icon", $"Copying the icon of {id} failed: {(e.InnerException ?? e).Message}"); }
             IconLines[id] = line;
         }
         if (line != null) Plugin.Link.Send(line);
