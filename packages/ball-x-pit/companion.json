@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "ball-x-pit",
+  "name": "Ball x Pit Evolutions",
+  "version": "0.1.0",
+  "author": "CD's Retro Corner",
+  "description": "Your run's health, XP, gold and damage, the evolutions you can make right now, the full recipe guide and your unlocks, drawn with the game's own icons.",
+  "games": [{ "steam": 2062430 }],
+  "page": "page/index.html",
+  "link": { "listen": "tcp://127.0.0.1:27420", "framing": "lines", "token": true },
+  "install": {
+    "files": [
+      { "from": "game/winhttp.dll", "to": "winhttp.dll" },
+      { "from": "game/doorstop_config.ini", "to": "doorstop_config.ini" },
+      { "from": "game/BepInEx/plugins/PitDeck", "to": "BepInEx/plugins/PitDeck" }
+    ],
+    "downloads": [
+      {
+        "url": "https://github.com/DoughnutsNCookies/Mod-BallxPit/releases/download/v1.4.0/EvoHelper-v1.4.0-with-BepInEx.zip",
+        "sha256": "dc89c24df67f060e1b82af4552c9f487ecd041f15500e9292187470f683bf936",
+        "to": "BepInEx/core",
+        "unzip": true,
+        "from": "BepInEx/core",
+        "ifMissing": "BepInEx/core/BepInEx.Unity.IL2CPP.dll"
+      },
+      {
+        "url": "https://github.com/DoughnutsNCookies/Mod-BallxPit/releases/download/v1.4.0/EvoHelper-v1.4.0-with-BepInEx.zip",
+        "sha256": "dc89c24df67f060e1b82af4552c9f487ecd041f15500e9292187470f683bf936",
+        "to": "dotnet",
+        "unzip": true,
+        "from": "dotnet",
+        "ifMissing": "dotnet/coreclr.dll"
+      }
+    ],
+    "env": { "WINEDLLOVERRIDES": "winhttp=n,b" }
+  },
+  "permissions": ["commands"]
+}

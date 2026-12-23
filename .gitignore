@@ -1,2 +1,6 @@
 __pycache__/
 dist/
+bin/
+obj/
+loader/
+packages/*/game/BepInEx/plugins/PitDeck/PitDeck.dll

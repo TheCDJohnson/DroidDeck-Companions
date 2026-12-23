@@ -1,0 +1,5 @@
+winhttp.dll and doorstop_config.ini are UnityDoorstop (https://github.com/NeighTools/UnityDoorstop, LGPL-2.1) as shipped
+with BepInEx 6.0.0-be.793 (https://github.com/BepInEx/BepInEx, LGPL-2.1), unchanged. BepInEx itself and its .NET runtime
+are downloaded when the package is turned on, from the EvoHelper 1.4.0 release that carries them; EvoHelper is not installed.
+PitDeck's knowledge of the game's classes comes from EvoHelper by DoughnutsNCookies
+(https://github.com/DoughnutsNCookies/Mod-BallxPit, MIT) and BALLxPIT-Local-Coop-Rework by HyruleChosenOne.

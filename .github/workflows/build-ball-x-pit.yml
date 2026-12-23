@@ -1,0 +1,24 @@
+name: Build Ball x Pit
+on:
+  push:
+    branches: [ball-x-pit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: python3 mod/fetch_loader.py
+      - run: dotnet build mod/PitDeck/PitDeck.csproj -c Release -o out
+      - run: cp out/PitDeck.dll packages/ball-x-pit/game/BepInEx/plugins/PitDeck/
+      - run: python3 tools/pack.py packages/ball-x-pit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ball-x-pit-companion
+          path: dist/*.ddcompanion
+          if-no-files-found: error
