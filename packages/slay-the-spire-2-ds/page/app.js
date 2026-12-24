@@ -274,8 +274,10 @@
     const been = (map.been || []).map((p) => p.join(","));
     for (let i = 1; i < been.length; i++) line(been[i - 1], been[i], 4, map.walked || "#27221c");
     const keys = way ? [at && at.join(","), ...way.steps.map((s) => s.c + "," + s.r)].filter(Boolean) : [], on = new Set(keys);
-    for (let i = 1; i < keys.length; i++) line(keys[i - 1], keys[i], 9, "#1a1206");
-    for (let i = 1; i < keys.length; i++) line(keys[i - 1], keys[i], 5, "#ffd23f");
+    // The route, like a highlighter: one see-through stroke under the icons, so it never darkens where it bends.
+    ctx.beginPath();
+    for (const key of keys) { const p = spot(key); if (p) ctx.lineTo(p[0], p[1]); }
+    ctx.lineWidth = size * 0.95; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(255,226,64,.5)"; ctx.stroke();
 
     const reach = new Set(), todo = at ? [at] : (map.next || []).slice();
     while (todo.length) { const p = todo.pop(), key = p.join(","); if (reach.has(key)) continue; reach.add(key); const n = nodeAt(p); if (n) todo.push(...n.ch); }
@@ -285,7 +287,6 @@
       if (y < -s || y > h + s) continue;
       const walked = been.includes(key), img = pics.get(n.i);
       ctx.globalAlpha = on.has(key) || walked || !reach.size || reach.has(key) ? 1 : 0.4;
-      if (on.has(key) && !walked) { ctx.beginPath(); ctx.arc(x, y, s * 0.62, 0, 6.2832); ctx.fillStyle = "rgba(255,210,63,.9)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#1a1206"; ctx.stroke(); }
       if (img) { const f = s / Math.max(img.naturalWidth, img.naturalHeight); ctx.drawImage(img, x - (img.naturalWidth * f) / 2, y - (img.naturalHeight * f) / 2, img.naturalWidth * f, img.naturalHeight * f); }
       else {
         const [, letter, colour] = ROOMS[n.t] || ["", "?", "#777"];
@@ -383,66 +384,6 @@
     store.set("seen", seen);
   }
 
-  // ---- stone ----
-
-  const STONE = [44, 67, 78]; // the colour of the game's top bar
-
-  /** A drawn stand-in until the game's own top bar arrives: soft blotches, a few cracks and a chipped lower edge. */
-  function drawnStone() {
-    const w = 640, h = 72, c = el("canvas"), g = c.getContext("2d");
-    c.width = w; c.height = h;
-    let seed = 41;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < 260; i++) {
-      g.fillStyle = rnd() < 0.5 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.045)";
-      g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 8 + rnd() * 46, 3 + rnd() * 12, rnd() * 3, 0, 6.2832); g.fill();
-    }
-    for (let i = 0; i < 16; i++) {
-      let x = rnd() * w, y = rnd() * h;
-      g.beginPath(); g.moveTo(x, y);
-      for (let k = 0; k < 4; k++) g.lineTo((x += (rnd() - 0.4) * 34), (y += (rnd() - 0.5) * 20));
-      g.strokeStyle = "rgba(0,0,0,.28)"; g.lineWidth = 1.2; g.stroke();
-      g.translate(0, 1.3); g.strokeStyle = "rgba(255,255,255,.12)"; g.stroke(); g.translate(0, -1.3);
-    }
-    const edge = [];
-    for (let x = 0; x <= w; x += 7 + rnd() * 16) edge.push([x, h - 2 - rnd() * 7]);
-    g.beginPath(); edge.forEach(([x, y]) => g.lineTo(x, y)); g.strokeStyle = "rgba(0,0,0,.6)"; g.lineWidth = 5; g.stroke();
-    g.globalCompositeOperation = "destination-out";
-    g.beginPath(); g.moveTo(0, h); edge.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(w, edge[edge.length - 1][1]); g.lineTo(w, h); g.fill();
-    return c;
-  }
-
-  /** Dresses the page in a strip of stone: the strip itself on top, and its middle, mirrored so it repeats, on the panels. */
-  function stone(from) {
-    const w = from.naturalWidth || from.width, h = from.naturalHeight || from.height, c = el("canvas"), g = c.getContext("2d", { willReadFrequently: true });
-    c.width = w; c.height = h; g.drawImage(from, 0, 0);
-    const image = g.getImageData(0, 0, w, h), px = image.data, solid = [];
-    let sum = 0, n = 0, first = -1, last = -1;
-    for (let y = 0; y < h; y++) {
-      let full = 0;
-      for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (px[i + 3] > 240) { full++; sum += px[i] + px[i + 1] + px[i + 2]; n++; } }
-      if (full > w * 0.3) { if (first < 0) first = y; last = y; }
-      if (full > w * 0.995) solid.push(y);
-    }
-    if (!n || solid.length < 12) return false;
-    // Only the grain is kept and the colour set here: the game may tint its texture while drawing it.
-    const mean = sum / n;
-    for (let i = 0; i < px.length; i += 4) { const k = (px[i] + px[i + 1] + px[i + 2]) / mean; for (let j = 0; j < 3; j++) px[i + j] = Math.min(255, STONE[j] * k); }
-    g.putImageData(image, 0, 0);
-    const url = (canvas) => "url(" + canvas.toDataURL("image/png") + ")", strip = el("canvas"), tile = el("canvas"), t = tile.getContext("2d");
-    const s = strip.getContext("2d");
-    strip.width = w * 2; strip.height = last - first + 1; // and its mirror image, so it can repeat without a seam
-    s.drawImage(c, 0, -first); s.setTransform(-1, 0, 0, 1, w * 2, 0); s.drawImage(c, 0, -first);
-    const top = solid[0] + Math.round(solid.length * 0.12), tall = Math.round(solid.length * 0.7), half = Math.min(w, 420);
-    tile.width = half * 2; tile.height = tall * 2;
-    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { t.setTransform(sx, 0, 0, sy, sx < 0 ? half * 2 : 0, sy < 0 ? tall * 2 : 0); t.drawImage(c, Math.round((w - half) / 2), top, half, tall, 0, 0, half, tall); }
-    document.documentElement.style.setProperty("--strip", url(strip));
-    document.documentElement.style.setProperty("--stone", url(tile));
-    return true;
-  }
-  stone(drawnStone());
-
   // ---- everything ----
 
   function draw() {
@@ -505,7 +446,7 @@
     PIC(d) {
       join(d, (data) => {
         const img = new Image();
-        img.onload = () => { pics.set(d.id, img); if (d.id === "ui:stone") stone(img); soon(); };
+        img.onload = () => { pics.set(d.id, img); soon(); };
         img.src = "data:image/" + (data.startsWith("iVBOR") ? "png" : "webp") + ";base64," + data;
       });
     },
