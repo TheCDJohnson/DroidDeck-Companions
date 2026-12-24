@@ -14,6 +14,7 @@ namespace SpireDeck;
 ///   RUN     character, health, gold, floor, act, relics, potions
 ///   COMBAT  energy, hand, piles, status effects, enemies and what they are about to do; {"on":false} outside a fight
 ///   DECK    the whole deck
+///   VIEW    whether the game's map is open, and whether a card reward is being chosen
 ///   MAP     every room of the act, the paths between them and where the game draws them
 ///   PIC     one picture, FONT one font; base64, in numbered parts
 /// Lines received: "all" (send everything again).
@@ -21,7 +22,7 @@ namespace SpireDeck;
 [ModInitializer("Start")]
 public static class Entry
 {
-    public const string Version = "0.1.2";
+    public const string Version = "0.1.3";
     internal static Link Link;
     static readonly Stopwatch Clock = Stopwatch.StartNew();
     static readonly Dictionary<string, string> Last = new();   // topic -> last line sent on this connection
@@ -46,9 +47,18 @@ public static class Entry
         if (Link.Generation != _generation) { _generation = Link.Generation; Again(); }
         while (Link.Commands.TryDequeue(out var command)) if (command == "all") Again();
         Do("pictures", () => Pictures.Tick(now));
-        if (now >= _nextFight) { _nextFight = now + 0.2; Do("combat", () => Fight.Tick(now)); }
+        if (now >= _nextFight) { _nextFight = now + 0.2; Do("combat", () => Fight.Tick(now)); Do("view", View); }
         if (now >= _nextRun) { _nextRun = now + 0.5; Do("run", RunView.Tick); }
         if (now >= _nextMap) { _nextMap = now + 0.5; Do("map", () => MapView.Tick(now)); }
+    }
+
+    /// <summary>What the game has open: its map, or the choice of a card reward. Sent after COMBAT, so it has the last word on the page shown.</summary>
+    static void View()
+    {
+        var overlays = Game.Static("Nodes.Screens.Overlays.NOverlayStack", "Instance");
+        var screen = Game.Alive(overlays) ? Game.Call(overlays, "Peek") : null;
+        var map = Game.Static("Nodes.Screens.Map.NMapScreen", "Instance");
+        Send("VIEW", Map(("map", Game.Alive(map) && Game.Bool(Game.Get(map, "IsOpen"))), ("pick", Game.IsA(screen, "NCardRewardSelectionScreen"))));
     }
 
     static void Do(string what, Action step)

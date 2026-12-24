@@ -10,7 +10,7 @@
     Treasure: ["Treasure", "T", "#c9a24a"], Unknown: ["Unknown", "?", "#6fae7b"], Ancient: ["Ancient", "A", "#8d7ad0"], Boss: ["Boss", "B", "#b03a4a"],
   };
   const pics = new Map(); // id -> loaded Image
-  let status = "waiting", tab = "map", run = { on: false }, fight = { on: false }, deck = { cards: [], count: 0 }, map = { on: false, nodes: [] };
+  let status = "waiting", tab = "map", view = {}, run = { on: false }, fight = { on: false }, deck = { cards: [], count: 0 }, map = { on: false, nodes: [] };
 
   // ---- small helpers ----
 
@@ -274,10 +274,7 @@
     const been = (map.been || []).map((p) => p.join(","));
     for (let i = 1; i < been.length; i++) line(been[i - 1], been[i], 4, map.walked || "#27221c");
     const keys = way ? [at && at.join(","), ...way.steps.map((s) => s.c + "," + s.r)].filter(Boolean) : [], on = new Set(keys);
-    // The route, like a highlighter: one see-through stroke under the icons, so it never darkens where it bends.
-    ctx.beginPath();
-    for (const key of keys) { const p = spot(key); if (p) ctx.lineTo(p[0], p[1]); }
-    ctx.lineWidth = size * 0.95; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(255,226,64,.5)"; ctx.stroke();
+    highlight(keys.map(spot).filter(Boolean), size, w, h, d);
 
     const reach = new Set(), todo = at ? [at] : (map.next || []).slice();
     while (todo.length) { const p = todo.pop(), key = p.join(","); if (reach.has(key)) continue; reach.add(key); const n = nodeAt(p); if (n) todo.push(...n.ch); }
@@ -296,6 +293,22 @@
       if (pins.includes(key)) ring(x, y, s * 0.72, "#7fd0d6");
       if (at && key === at.join(",")) ring(x, y, s * 0.72, "#ffffff");
     }
+    ctx.globalAlpha = 1;
+  }
+  const pen = el("canvas");
+  /** The route, like a highlighter: a thin line with a spot on each room. Drawn solid on its own sheet and laid down see-through, so it never darkens where the two meet. */
+  function highlight(points, size, w, h, d) {
+    if (!points.length) return;
+    pen.width = canvas.width; pen.height = canvas.height; // also wipes it
+    const g = pen.getContext("2d");
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.strokeStyle = g.fillStyle = "#ffe640"; g.lineWidth = size * 0.3; g.lineCap = g.lineJoin = "round";
+    g.beginPath();
+    for (const [x, y] of points) g.lineTo(x, y);
+    g.stroke();
+    points.forEach(([x, y], i) => { const r = size * (i === points.length - 1 ? 1.1 : 0.66); if (y < -r || y > h + r) return; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); });
+    ctx.globalAlpha = 0.5;
+    ctx.drawImage(pen, 0, 0, w, h);
     ctx.globalAlpha = 1;
   }
   function ring(x, y, r, colour) {
@@ -434,6 +447,19 @@
       if (d.on !== was.on) { tab = d.on ? "fight" : "map"; top = null; $("sheet").hidden = true; }
       soon();
     },
+    VIEW(d) {
+      const was = view;
+      view = d;
+      const go = (name) => { tab = name; top = null; $("deck").scrollTop = 0; $("sheet").hidden = true; };
+      // Opening the game's map always brings up the map here, whatever page was open.
+      if (d.map && !was.map) go("map");
+      // A look at the map during a fight ends back at the fight.
+      else if (!d.map && was.map && fight.on && tab === "map") go("fight");
+      // Choosing a card reward: the deck helps to decide. Afterwards the map, unless another page was opened meanwhile.
+      if (d.pick && !was.pick && !fight.on) go("deck");
+      else if (!d.pick && was.pick && !fight.on && tab === "deck") go("map");
+      soon();
+    },
     DECK(d) { deck = d; soon(); },
     MAP(d) {
       const moved = String(here()) !== String((d.been || []).slice(-1)[0] || null), other = d.act !== map.act;
@@ -463,7 +489,7 @@
   });
   droiddeck.onStatus((s) => {
     status = s;
-    if (s !== "connected") { run = { on: false }; fight = { on: false }; map = { on: false, nodes: [] }; }
+    if (s !== "connected") { view = {}; run = { on: false }; fight = { on: false }; map = { on: false, nodes: [] }; }
     else droiddeck.send("all"); // a page opened mid-run asks for everything it missed
     soon();
   });

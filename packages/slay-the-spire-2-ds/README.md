@@ -6,7 +6,7 @@ A bottom-screen companion for Slay the Spire 2, built on [DroidDeck-Companion-Te
 - **Map**: the act's map with a suggested route, and why. Low health looks for a rest site, gold looks for a shop, good health goes after elites and treasure. Choose Balanced, Safe or Greedy, compare the next rooms, or tap a room to route through it.
 - **Deck** and **Relics**: every card, relic and potion with its text.
 
-It opens the battle page when a fight starts and the map when it ends.
+It opens the battle page when a fight starts, your deck while you choose a card reward, and the map every time you open it in the game.
 
 > **Status:** not yet tested with the real game. The mod compiles and the page works with sample data.
 
