@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Dual-screen companion</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="/droiddeck/bridge.js"></script>
+</head>
+<body>
+  <header id="top" hidden>
+    <div id="life" role="img"></div>
+    <div id="power"><i></i></div>
+    <h1 id="zone"></h1>
+    <p id="money"></p>
+  </header>
+  <main>
+    <section id="map" hidden>
+      <canvas id="canvas"></canvas>
+      <p id="nomap" hidden></p>
+      <div id="tools">
+        <button id="in" aria-label="Zoom in">+</button>
+        <button id="out" aria-label="Zoom out">&minus;</button>
+        <button id="me">Me</button>
+        <button id="all">All</button>
+      </div>
+      <div id="note" hidden></div>
+    </section>
+    <section id="gear" hidden><div id="worn"></div><div id="rest"><div id="owned"></div><div id="about"></div></div></section>
+    <section id="empty"><h1></h1><p></p></section>
+  </main>
+  <nav role="tablist" hidden>
+    <button role="tab" data-tab="map">Map</button>
+    <button role="tab" data-tab="gear"></button>
+  </nav>
+  <div id="say" role="status" hidden></div>
+  <script src="font.js"></script>
+  <script src="game.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

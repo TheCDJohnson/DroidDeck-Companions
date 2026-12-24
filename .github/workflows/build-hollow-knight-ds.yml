@@ -13,7 +13,35 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: 8.0.x }
+      - run: python3 tools/sync_pages.py --check && node shared/font.test.js
       - run: sh mod/fetch_refs.sh
       - run: dotnet build mod/HollowDeck/HollowDeck.csproj -c Release -o out/hk
-      - if: always()
-        run: dotnet build mod/SilkDeck/SilkDeck.csproj -c Release -o out/ss
+      - run: dotnet build mod/SilkDeck/SilkDeck.csproj -c Release -o out/ss
+      # The reference set above is from Hollow Knight 1.5.78; the current build must have every name the mod uses too.
+      - run: dotnet run --project mod/RefCheck -- out/hk/HollowDeck.dll refs/hk-now refs/hk
+      - run: |
+          cp out/hk/HollowDeck.dll packages/hollow-knight-ds/game/BepInEx/plugins/HollowDeck/
+          cp out/ss/SilkDeck.dll packages/silksong-ds/game/BepInEx/plugins/SilkDeck/
+          python3 tools/pack.py packages/hollow-knight-ds && python3 tools/pack.py packages/silksong-ds
+          sha256sum dist/*
+      - uses: actions/upload-artifact@v4
+        with: { name: hollow-knight-ds, path: "dist/hollow-knight-ds-*", if-no-files-found: error }
+      - uses: actions/upload-artifact@v4
+        with: { name: silksong-ds, path: "dist/silksong-ds-*", if-no-files-found: error }
+  # A tag named <package>-<version> publishes that package as a release.
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: |
+          file="dist/$GITHUB_REF_NAME.ddcompanion"; test -f "$file"; id="${GITHUB_REF_NAME%-*}"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then gh release upload "$GITHUB_REF_NAME" "$file"
+          else gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "packages/$id/RELEASE.md"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}

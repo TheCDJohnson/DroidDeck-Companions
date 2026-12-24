@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "hollow-knight-ds",
+  "name": "Hollow Knight DS",
+  "version": "0.1.0",
+  "author": "CD's Retro Corner",
+  "description": "A map that fills in as the game's own does, with your health and money, your nail and your charms. Tap one to open the game's menu for it. Rooms, icons and lettering come from the running game.",
+  "games": [
+    {
+      "steam": 367520
+    }
+  ],
+  "page": "page/index.html",
+  "link": {
+    "listen": "tcp://127.0.0.1:27440",
+    "framing": "lines",
+    "token": true
+  },
+  "install": {
+    "files": [
+      {
+        "from": "game/winhttp.dll",
+        "to": "winhttp.dll"
+      },
+      {
+        "from": "game/doorstop_config.ini",
+        "to": "doorstop_config.ini"
+      },
+      {
+        "from": "game/BepInEx/plugins/HollowDeck",
+        "to": "BepInEx/plugins/HollowDeck"
+      },
+      {
+        "from": "game/BepInEx/config/BepInEx.cfg",
+        "to": "BepInEx/config/BepInEx.cfg"
+      }
+    ],
+    "downloads": [
+      {
+        "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.5/BepInEx_win_x64_5.4.23.5.zip",
+        "sha256": "82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4",
+        "to": "BepInEx/core",
+        "unzip": true,
+        "from": "BepInEx/core",
+        "ifMissing": "BepInEx/core/BepInEx.dll"
+      }
+    ],
+    "env": {
+      "WINEDLLOVERRIDES": "winhttp=n,b"
+    }
+  },
+  "permissions": [
+    "commands"
+  ]
+}

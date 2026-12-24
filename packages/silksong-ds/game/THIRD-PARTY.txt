@@ -1,0 +1,5 @@
+winhttp.dll and doorstop_config.ini are UnityDoorstop (https://github.com/NeighTools/UnityDoorstop, LGPL-2.1) as shipped
+with BepInEx 5.4.23.5 (https://github.com/BepInEx/BepInEx, LGPL-2.1), unchanged. BepInEx itself is downloaded from its own
+release when the package is turned on.
+SilkDeck's knowledge of the game's classes and map rules comes from SilksongAndroid (https://github.com/jakobkhansen/SilksongAndroid, MIT) and silksong-trail-minimap by yun-wulian
+(https://github.com/yun-wulian/silksong-trail-minimap).

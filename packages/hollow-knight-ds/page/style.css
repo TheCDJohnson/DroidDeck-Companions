@@ -1,0 +1,85 @@
+/* Fine lines on near-black. The letters, icons and map come from the running game; everything drawn here is our own. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; background: radial-gradient(120% 90% at 50% 40%, var(--deep), var(--night) 75%); color: var(--ink);
+  font: 18px/1.25 DeckBody, Georgia, "Noto Serif", serif; user-select: none; -webkit-user-select: none; }
+h1, h2, h3, p { margin: 0; font: inherit; }
+h1, h2, h3, nav button, #tools button, .go { font-family: DeckTitle, DeckBody, Georgia, "Noto Serif", serif; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+
+/* A hairline that fades out at both ends. */
+.rule, header::after, nav::before { content: ""; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 25% 75%, transparent); }
+
+header { flex: none; position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 3px 10px; padding: 7px 14px 8px; }
+header::after { position: absolute; left: 0; right: 0; bottom: 0; }
+#zone { grid-column: 2; grid-row: 1 / 3; text-align: center; font-size: 19px; line-height: 1.1; max-width: 46vw; }
+#life { grid-column: 1; display: flex; flex-wrap: wrap; gap: 3px; }
+#life i { width: 9px; height: 13px; border: 1px solid var(--ink); border-radius: 50%; }
+#life i.on { background: var(--ink); } #life i.blue { background: var(--extra); border-color: var(--extra); }
+#life.low i.on { background: var(--warn); border-color: var(--warn); }
+#power { grid-column: 1; height: 4px; max-width: 130px; background: var(--faint); }
+#power i { display: block; height: 100%; background: var(--glow); }
+#money { grid-column: 3; grid-row: 1 / 3; text-align: right; line-height: 1.1; }
+#money small { color: var(--dim); font-size: 14px; }
+
+main { flex: 1; min-height: 0; position: relative; }
+main > section { position: absolute; inset: 0; }
+#canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+#nomap { position: absolute; inset: auto 80px 40% 20px; text-align: center; color: var(--dim); }
+#tools { position: absolute; right: 8px; top: 8px; display: grid; gap: 6px; }
+#tools button { width: 48px; height: 46px; background: var(--veil); border: 1px solid var(--line); border-radius: 50%; font-size: 15px; }
+#tools button:nth-child(-n+2) { font-size: 22px; }
+#tools button.on { border-color: var(--glow); color: var(--glow); }
+#note { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; background: var(--night); border: 1px solid var(--line); }
+#note button { min-width: 46px; height: 46px; padding: 0 8px; border: 1px solid transparent; }
+#note button[aria-pressed="true"] { border-color: var(--glow); }
+#note canvas { width: 28px; height: 28px; vertical-align: middle; }
+
+nav { flex: none; position: relative; display: flex; justify-content: center; gap: 28px; }
+nav::before { position: absolute; left: 0; right: 0; top: 0; }
+nav button { position: relative; min-height: 46px; padding: 2px 26px 0; color: var(--dim); font-size: 17px; }
+nav button[aria-selected="true"] { color: var(--ink); }
+/* Two small points beside the chosen tab. */
+nav button[aria-selected="true"]::before, nav button[aria-selected="true"]::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3px; background: var(--glow); transform: rotate(45deg); }
+nav button[aria-selected="true"]::before { left: 8px; } nav button[aria-selected="true"]::after { right: 8px; }
+
+/* ---- what is equipped ---- */
+#gear { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 0 14px; padding: 6px 12px; }
+#worn { min-height: 0; overflow-y: auto; }
+#rest { min-height: 0; display: flex; flex-direction: column; border-left: 1px solid var(--faint); padding-left: 12px; }
+#owned { flex: 1; min-height: 60px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; align-content: start; }
+#about { flex: none; max-height: 62%; display: flex; flex-direction: column; border-top: 1px solid var(--faint); padding-top: 6px; }
+#about .text { min-height: 0; overflow-y: auto; }
+#about h2 { font-family: DeckTitle, serif; font-size: 18px; } #about p { font-size: 16px; color: var(--soft); }
+#about .note { color: var(--glow); font-size: 15px; }
+h3 { font-size: 15px; color: var(--dim); margin: 2px 0 4px; display: flex; justify-content: space-between; gap: 8px; }
+#owned h3 { grid-column: 1 / -1; margin-bottom: 0; }
+.item { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border: 1px solid transparent; font-size: 13px; color: var(--dim); }
+.item img { width: 88%; height: 88%; object-fit: contain; }
+.item.pick { border-color: var(--glow); }
+.item b { position: absolute; right: 1px; bottom: 0; font-weight: 400; font-size: 15px; color: var(--ink); text-shadow: 0 0 3px #000, 0 0 3px #000; }
+.item.spent img, .item.broken img { opacity: .4; }
+.weapon { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 4px; border-bottom: 1px solid var(--faint); margin-bottom: 6px; min-height: 64px; }
+.weapon img { width: 62px; height: 56px; object-fit: contain; }
+.weapon h2 { font-size: 19px; } .weapon small { color: var(--glow); font-size: 16px; }
+.weapon:active, .item:active { background: var(--veil); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pair .weapon { gap: 6px; } .pair .weapon img { width: 42px; height: 50px; } .pair h2 { font-size: 15px; line-height: 1.15; } .pair small { font-size: 15px; }
+.belt { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+.notches { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.notches i { width: 11px; height: 11px; border: 1px solid var(--ink); border-radius: 50%; } .notches i.on { background: var(--ink); } .notches i.over { background: var(--warn); border-color: var(--warn); }
+#crest { position: relative; margin: 0 auto; }
+#crest > img { position: absolute; opacity: .5; }
+#crest .item { position: absolute; background: var(--night); border-radius: 50%; border: 2px solid var(--type, var(--line)); }
+#crest .item.locked { opacity: .35; border-style: dashed; } #crest .item img { width: 82%; height: 82%; }
+.extras { position: absolute; left: 0; top: 0; display: grid; gap: 6px; } #crest .extras .item { position: relative; } .extras .item { width: 50px; border-radius: 50%; border: 2px solid var(--type, var(--line)); }
+.typed { box-shadow: inset 0 -2px 0 var(--type, transparent); }
+
+.go { flex: none; display: block; width: 100%; min-height: 44px; margin-top: 6px; border: 1px solid var(--line); color: var(--ink); font-size: 16px; }
+.go:active { background: var(--veil); }
+
+#empty { display: grid; place-content: center; justify-items: center; gap: 12px; padding: 28px; text-align: center; }
+#empty h1 { font-size: 24px; } #empty p { max-width: 400px; color: var(--soft); }
+#say { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%); width: max-content; max-width: 90vw; padding: 8px 16px; background: var(--night); border: 1px solid var(--line); }
+@media (orientation: portrait) and (max-width: 480px) { #gear { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } #rest { border-left: 0; border-top: 1px solid var(--faint); padding: 6px 0 0; } #zone { font-size: 16px; } }
