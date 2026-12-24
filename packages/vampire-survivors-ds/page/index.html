@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Vampire Survivors DS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/droiddeck/bridge.js"></script>
+</head>
+<body>
+  <header>
+    <nav role="tablist">
+      <button role="tab" data-tab="map">Map</button>
+      <button role="tab" data-tab="evolve">Evolve<b id="ready" hidden></b></button>
+      <button role="tab" data-tab="build">Build</button>
+      <button role="tab" data-tab="pick" id="picktab" hidden>Pick</button>
+    </nav>
+    <p id="clock"></p>
+  </header>
+  <div id="vitals" hidden>
+    <div class="bar hp"><i></i><span></span></div>
+    <div class="bar xp"><i></i><span></span></div>
+  </div>
+  <main>
+    <section id="map" hidden>
+      <canvas id="canvas"></canvas>
+      <button id="compass" aria-label="Nearest drop"></button>
+      <div id="tools">
+        <button id="in" aria-label="Zoom in">+</button>
+        <button id="out" aria-label="Zoom out">&minus;</button>
+        <button id="center">Me</button>
+        <button id="filter">Show</button>
+      </div>
+      <div id="legend" hidden></div>
+    </section>
+    <section id="evolve" class="scroll" hidden></section>
+    <section id="build" class="scroll" hidden></section>
+    <section id="pick" class="scroll" hidden></section>
+    <section id="empty"><h1></h1><p></p></section>
+  </main>
+  <script src="advice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

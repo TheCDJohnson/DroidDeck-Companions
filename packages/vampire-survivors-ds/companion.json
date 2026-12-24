@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "vampire-survivors-ds",
+  "name": "Vampire Survivors DS",
+  "version": "0.1.0",
+  "author": "CD's Retro Corner",
+  "description": "A map of the ground you have walked with every chest, item and relic on it, a compass arrow to the nearest drop, what each evolution still needs, and a suggested pick whenever the game offers one. Icons and ground come from the running game.",
+  "games": [
+    {
+      "steam": 1794680
+    }
+  ],
+  "page": "page/index.html",
+  "link": {
+    "listen": "tcp://127.0.0.1:27424",
+    "framing": "lines",
+    "token": true
+  },
+  "install": {
+    "files": [
+      {
+        "from": "game/winhttp.dll",
+        "to": "winhttp.dll"
+      },
+      {
+        "from": "game/doorstop_config.ini",
+        "to": "doorstop_config.ini"
+      },
+      {
+        "from": "game/BepInEx/core/VampBoot.dll",
+        "to": "BepInEx/core/VampBoot.dll"
+      },
+      {
+        "from": "game/BepInEx/plugins/VampDeck",
+        "to": "BepInEx/plugins/VampDeck"
+      },
+      {
+        "from": "game/BepInEx/config/BepInEx.cfg",
+        "to": "BepInEx/config/BepInEx.cfg"
+      }
+    ],
+    "downloads": [
+      {
+        "url": "https://gcdn.thunderstore.io/live/repository/packages/BepInEx-BepInExPack_IL2CPP-6.0.788.zip",
+        "sha256": "ce25d925f9eaba817214f5d6b2083b8e135ed0592b5a61b9f75ea5d4c02f5300",
+        "to": "BepInEx/core",
+        "unzip": true,
+        "from": "BepInExPack/BepInEx/core",
+        "ifMissing": "BepInEx/core/BepInEx.Unity.IL2CPP.dll"
+      },
+      {
+        "url": "https://gcdn.thunderstore.io/live/repository/packages/BepInEx-BepInExPack_IL2CPP-6.0.788.zip",
+        "sha256": "ce25d925f9eaba817214f5d6b2083b8e135ed0592b5a61b9f75ea5d4c02f5300",
+        "to": "dotnet",
+        "unzip": true,
+        "from": "BepInExPack/dotnet",
+        "ifMissing": "dotnet/coreclr.dll"
+      }
+    ],
+    "env": {
+      "WINEDLLOVERRIDES": "winhttp=n,b",
+      "FEX_SMCCHECKS": "mtrack",
+      "FEX_MULTIBLOCK": "0",
+      "DOTNET_TieredCompilation": "0",
+      "DOTNET_gcConcurrent": "0",
+      "DOTNET_PROCESSOR_COUNT": "2"
+    }
+  },
+  "permissions": [
+    "commands"
+  ]
+}

@@ -1,0 +1,7 @@
+winhttp.dll and doorstop_config.ini are UnityDoorstop (https://github.com/NeighTools/UnityDoorstop, LGPL-2.1) as shipped
+with BepInEx 6.0.0-be.793 (https://github.com/BepInEx/BepInEx, LGPL-2.1), unchanged. BepInEx itself and its .NET runtime
+are downloaded when the package is turned on, from BepInExPack IL2CPP 6.0.788 on Thunderstore.
+VampDeck's knowledge of the game's classes comes from vampire-survivors-cheatsheet by Brombeerstrauss
+(https://github.com/JonasArtmeier/vampire-survivors-cheatsheet, MIT), vampiresurvivors-modding by lukeod
+(https://github.com/lukeod/vampiresurvivors-modding) and vs-evolution-helper by Lawgikill
+(https://github.com/Lawgikill/vs-evolution-helper). None of their code is included.
