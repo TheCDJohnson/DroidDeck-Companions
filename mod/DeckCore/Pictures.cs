@@ -167,7 +167,7 @@ internal static class Pictures
     {
         using var packed = new MemoryStream();
         packed.WriteByte(0x78); packed.WriteByte(0x9C);
-        using (var z = new DeflateStream(packed, CompressionLevel.Optimal, true)) z.Write(raw, 0, raw.Length);
+        using (var z = new DeflateStream(packed, System.IO.Compression.CompressionLevel.Optimal, true)) z.Write(raw, 0, raw.Length);
         uint a = 1, b = 0;
         foreach (byte v in raw) { a = (a + v) % 65521; b = (b + a) % 65521; }
         var sum = new byte[4];
