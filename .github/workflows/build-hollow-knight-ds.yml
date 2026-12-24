@@ -1,0 +1,19 @@
+name: Build Hollow Knight DS and Silksong DS
+on:
+  push:
+    branches: [hollow-knight-ds]
+    tags: ["hollow-knight-ds-*", "silksong-ds-*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: sh mod/fetch_refs.sh
+      - run: dotnet build mod/HollowDeck/HollowDeck.csproj -c Release -o out/hk
+      - if: always()
+        run: dotnet build mod/SilkDeck/SilkDeck.csproj -c Release -o out/ss

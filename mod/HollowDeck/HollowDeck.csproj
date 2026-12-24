@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- net472 loads in both the older (1.5.78) and the current Unity 6 build of the game. References come from mod/fetch_refs.sh. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>HollowDeck</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Refs>$(MSBuildThisFileDirectory)../../refs</Refs>
+    <NoWarn>MSB3277;MSB3270</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../DeckCore/*.cs" LinkBase="DeckCore" />
+    <Reference Include="$(Refs)/bepinex/BepInEx.dll" Private="false" />
+    <Reference Include="$(Refs)/hk/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(Refs)/hk/PlayMaker.dll" Private="false" />
+    <Reference Include="$(Refs)/hk/UnityEngine.dll" Private="false" />
+    <Reference Include="$(Refs)/hk/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+</Project>
