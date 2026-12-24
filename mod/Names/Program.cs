@@ -1,4 +1,5 @@
 // Prints the members of the game classes the mods use: Names <folder of reference DLLs> <class>...
+using System; using System.IO; using System.Linq; using System.Collections.Generic;
 using Mono.Cecil;
 foreach (var file in Directory.GetFiles(args[0], "*.dll"))
 {
