@@ -257,7 +257,7 @@
     top = Math.max(Math.min(0, (tall - h) / 2), Math.min(Math.max(0, tall - h), top));
     const X = (x) => (x - box.l) * k, Y = (y) => (y - box.t) * k - top, spot = (key) => { const s = box.spots.get(key); return s && [X(s[0]), Y(s[1])]; };
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    ctx.fillStyle = map.paper || "#8f8668"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = map.paper || "#a58a63"; ctx.fillRect(0, 0, w, h);
     for (const [i, x, y, gw, gh] of box.ground) if (pics.has(i)) ctx.drawImage(pics.get(i), X(x), Y(y), gw * k, gh * k);
 
     const size = Math.max(24, Math.min(34, w / 10.5)), line = (a, b, width, colour, dash) => {
@@ -303,10 +303,21 @@
   function redraw() { if (!asked) { asked = true; requestAnimationFrame(drawMap); } }
 
   const count = (way) => ["RestSite", "Elite", "Shop", "Treasure", "Unknown", "Monster"].filter((t) => way.n[t]).map((t) => way.n[t] + " " + { RestSite: "rest", Elite: "elite", Shop: "shop", Treasure: "chest", Unknown: "?", Monster: "enemy" }[t]).join(", ");
+  let asked3 = null, same = "";
+  /** Names the modes that lead the same way as this one, so an unchanged map is no surprise after a tap. */
+  function agreed() {
+    if (asked3 !== plan) {
+      asked3 = plan;
+      const key = (m) => { const b = Route.plan(map, Object.assign(from(), { mode: m })).best; return b && b.steps.map((s) => s.c).join(); };
+      const mine = key(mode), too = [["auto", "Balanced"], ["safe", "Safe"], ["greedy", "Greedy"]].filter(([m]) => m !== mode && key(m) === mine).map(([, name]) => name);
+      same = too.length ? "Same route as " + too.join(" and ") + "." : "";
+    }
+    return picked ? "" : same;
+  }
   function drawRoute() {
-    const way = shownWay(), box = $("route"), scrolled = box.scrollTop;
+    const way = shownWay(), box = $("way"), scrolled = box.scrollTop;
     const modes = el("div", "modes", [["auto", "Balanced"], ["safe", "Safe"], ["greedy", "Greedy"]].map(([key, name]) => {
-      const b = button("", () => { mode = key; store.set("mode", key); picked = null; replan(); drawRoute(); redraw(); }, name);
+      const b = button("", () => { mode = key; store.set("mode", key); picked = null; replan(); $("way").scrollTop = 0; drawRoute(); redraw(); }, name);
       b.setAttribute("aria-pressed", String(mode === key));
       return b;
     }));
@@ -314,8 +325,9 @@
     const why = Route.reasons(way, from());
     box.replaceChildren(...[
       el("h2", "", way === plan.best ? "Suggested route" : "Your pick"),
-      el("ul", "", (why.length ? why : [{ t: way.steps[0].t, s: "The best mix of rewards and health on the way to the boss." }]).map((r) => el("li", "", roomIcon(r.t), el("span", "", r.s)))),
       modes,
+      agreed() ? el("p", "quiet", agreed()) : null,
+      el("ul", "", (why.length ? why : [{ t: way.steps[0].t, s: "The best mix of rewards and health on the way to the boss." }]).map((r) => el("li", "", roomIcon(r.t), el("span", "", r.s)))),
       el("div", "steps", way.steps.map((s) => icon((nodeAt([s.c, s.r]) || {}).i, (ROOMS[s.t] || [s.t])[1]))),
       el("p", "quiet", "About " + Math.round(way.hp * 100) + "% HP at the boss, by estimate."),
       plan.choices.length > 1 ? el("h2", "", "Next room") : null,
@@ -325,9 +337,12 @@
           el("span", "", el("b", "", side + ": " + (ROOMS[s.t] || [s.t])[0]), count(c)));
         return b;
       }) : []),
-      pins.length ? button("clear", () => { pins = []; replan(); drawRoute(); redraw(); }, plan.pinsFit === false ? "Pins are out of reach. Clear them" : "Clear pins") : el("p", "quiet", "Tap a room on the map to route through it."),
     ].filter(Boolean));
     box.scrollTop = scrolled;
+    $("pins").replaceChildren(...[
+      pins.length ? button("clear", () => { pins = []; replan(); drawRoute(); redraw(); }, plan.pinsFit === false ? "Pins are out of reach. Clear them" : "Clear pins") : null,
+      el("p", "", "Tap a room to pin it and the route will pass through it. Tap it again to unpin."),
+    ].filter(Boolean));
   }
 
   let drag = null;
@@ -367,6 +382,66 @@
     seen[kind] = { n: s.n + 1, sum: s.sum + Math.max(0, hp - run.hp) / max };
     store.set("seen", seen);
   }
+
+  // ---- stone ----
+
+  const STONE = [44, 67, 78]; // the colour of the game's top bar
+
+  /** A drawn stand-in until the game's own top bar arrives: soft blotches, a few cracks and a chipped lower edge. */
+  function drawnStone() {
+    const w = 640, h = 72, c = el("canvas"), g = c.getContext("2d");
+    c.width = w; c.height = h;
+    let seed = 41;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) {
+      g.fillStyle = rnd() < 0.5 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.045)";
+      g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 8 + rnd() * 46, 3 + rnd() * 12, rnd() * 3, 0, 6.2832); g.fill();
+    }
+    for (let i = 0; i < 16; i++) {
+      let x = rnd() * w, y = rnd() * h;
+      g.beginPath(); g.moveTo(x, y);
+      for (let k = 0; k < 4; k++) g.lineTo((x += (rnd() - 0.4) * 34), (y += (rnd() - 0.5) * 20));
+      g.strokeStyle = "rgba(0,0,0,.28)"; g.lineWidth = 1.2; g.stroke();
+      g.translate(0, 1.3); g.strokeStyle = "rgba(255,255,255,.12)"; g.stroke(); g.translate(0, -1.3);
+    }
+    const edge = [];
+    for (let x = 0; x <= w; x += 7 + rnd() * 16) edge.push([x, h - 2 - rnd() * 7]);
+    g.beginPath(); edge.forEach(([x, y]) => g.lineTo(x, y)); g.strokeStyle = "rgba(0,0,0,.6)"; g.lineWidth = 5; g.stroke();
+    g.globalCompositeOperation = "destination-out";
+    g.beginPath(); g.moveTo(0, h); edge.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(w, edge[edge.length - 1][1]); g.lineTo(w, h); g.fill();
+    return c;
+  }
+
+  /** Dresses the page in a strip of stone: the strip itself on top, and its middle, mirrored so it repeats, on the panels. */
+  function stone(from) {
+    const w = from.naturalWidth || from.width, h = from.naturalHeight || from.height, c = el("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+    c.width = w; c.height = h; g.drawImage(from, 0, 0);
+    const image = g.getImageData(0, 0, w, h), px = image.data, solid = [];
+    let sum = 0, n = 0, first = -1, last = -1;
+    for (let y = 0; y < h; y++) {
+      let full = 0;
+      for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (px[i + 3] > 240) { full++; sum += px[i] + px[i + 1] + px[i + 2]; n++; } }
+      if (full > w * 0.3) { if (first < 0) first = y; last = y; }
+      if (full > w * 0.995) solid.push(y);
+    }
+    if (!n || solid.length < 12) return false;
+    // Only the grain is kept and the colour set here: the game may tint its texture while drawing it.
+    const mean = sum / n;
+    for (let i = 0; i < px.length; i += 4) { const k = (px[i] + px[i + 1] + px[i + 2]) / mean; for (let j = 0; j < 3; j++) px[i + j] = Math.min(255, STONE[j] * k); }
+    g.putImageData(image, 0, 0);
+    const url = (canvas) => "url(" + canvas.toDataURL("image/png") + ")", strip = el("canvas"), tile = el("canvas"), t = tile.getContext("2d");
+    const s = strip.getContext("2d");
+    strip.width = w * 2; strip.height = last - first + 1; // and its mirror image, so it can repeat without a seam
+    s.drawImage(c, 0, -first); s.setTransform(-1, 0, 0, 1, w * 2, 0); s.drawImage(c, 0, -first);
+    const top = solid[0] + Math.round(solid.length * 0.12), tall = Math.round(solid.length * 0.7), half = Math.min(w, 420);
+    tile.width = half * 2; tile.height = tall * 2;
+    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { t.setTransform(sx, 0, 0, sy, sx < 0 ? half * 2 : 0, sy < 0 ? tall * 2 : 0); t.drawImage(c, Math.round((w - half) / 2), top, half, tall, 0, 0, half, tall); }
+    document.documentElement.style.setProperty("--strip", url(strip));
+    document.documentElement.style.setProperty("--stone", url(tile));
+    return true;
+  }
+  stone(drawnStone());
 
   // ---- everything ----
 
@@ -430,7 +505,7 @@
     PIC(d) {
       join(d, (data) => {
         const img = new Image();
-        img.onload = () => { pics.set(d.id, img); soon(); };
+        img.onload = () => { pics.set(d.id, img); if (d.id === "ui:stone") stone(img); soon(); };
         img.src = "data:image/" + (data.startsWith("iVBOR") ? "png" : "webp") + ";base64," + data;
       });
     },

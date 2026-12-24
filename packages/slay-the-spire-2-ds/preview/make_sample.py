@@ -126,7 +126,7 @@ nodes = [{"c": c, "r": w, "t": t, "x": 200 + c * 150 + r.randrange(-22, 23) * (0
 run = {"on": True, "name": "Sample", "hp": 31, "maxHp": 80, "gold": 157, "floor": 5, "act": 0, "slots": 3, "relics": relics, "potions": potions, "pics": top}
 send("RUN", run)
 send("DECK", {"count": 17, "cards": [many(jab, 5), many(brace, 5), arc, many(oil, 2), vow, many(grit, 3)]})
-send("MAP", {"on": True, "act": 0, "nodes": nodes, "been": been, "next": [list(p) for p in sorted(rooms[at][1])], "bg": [], "paper": "#a39a78", "ink": "#5b553f", "walked": "#27221c"})
+send("MAP", {"on": True, "act": 0, "nodes": nodes, "been": been, "next": [list(p) for p in sorted(rooms[at][1])], "bg": [], "paper": "#a58a63", "ink": "#6b5638", "walked": "#27221c"})
 (HERE / "sample-map.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 foe = lambda n, hp, top, block, powers, intents: {"n": n, "hp": hp, "maxHp": top, "block": block, "powers": powers, "intents": intents}
 send("COMBAT", {"on": True, "round": 3, "mine": True, "kind": "Monster", "hp": 31, "maxHp": 80, "block": 5, "energy": 2, "maxEnergy": 3, "incoming": 16, "powers": [vigil, frayed],

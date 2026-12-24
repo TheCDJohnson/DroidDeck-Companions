@@ -2,7 +2,7 @@
   "format": 1,
   "id": "slay-the-spire-2-ds",
   "name": "Slay the Spire 2 DS",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "CD's Retro Corner",
   "description": "In a fight: your hand, piles, energy, incoming damage and what every status effect means. Between fights: the act's map with a suggested route for your health and gold, drawn with the game's own map and icons.",
   "games": [{ "steam": 2868840 }],

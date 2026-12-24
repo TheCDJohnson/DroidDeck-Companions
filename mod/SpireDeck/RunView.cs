@@ -59,6 +59,7 @@ internal static class RunView
                 ("me", Pictures.Want("who:" + Game.Id(who), () => Game.Get(who, "IconTexture", false) as Texture2D ?? Pictures.Load(Game.Get(who, "IconTexturePath", false) as string))),
                 ("energy", energy == null ? null : Pictures.WantPath("images/atlases/ui_atlas.sprites/card/energy_" + energy + ".tres", 80)),
                 ("hp", TopBar("heart", "hp", "health")), ("gold", TopBar("gold")), ("floor", TopBar("floor")), ("deck", TopBar("deck")),
+                ("stone", Stone()),
                 ("draw", Pictures.WantPath("images/packed/combat_ui/draw_pile.png", 96)),
                 ("discard", Pictures.WantPath("images/packed/combat_ui/discard_pile.png", 96)),
                 ("exhaust", Pictures.WantPath("images/packed/combat_ui/exhaust_pile.png", 96))))));
@@ -68,6 +69,34 @@ internal static class RunView
         if (mark == _deck) return;
         _deck = mark;
         Send("DECK", Map(("count", cards.Count), ("cards", Describe.Pile(Game.Get(player, "Deck")))));
+    }
+
+    static string _stone;
+
+    /// <summary>The stone strip behind the game's top bar: the widest picture in it.</summary>
+    static string Stone()
+    {
+        if (_stone != null) return _stone;
+        if (Game.Get(Game.Static("Nodes.NRun", "Instance"), "GlobalUi.TopBar") is not Control bar || !Game.Alive(bar)) return null;
+        Texture2D widest = null;
+        float width = 0;
+        foreach (var node in Game.Tree(bar))
+        {
+            var texture = node switch
+            {
+                TextureRect t => t.Texture,
+                NinePatchRect n => n.Texture,
+                Panel p => (p.GetThemeStylebox("panel") as StyleBoxTexture)?.Texture,
+                PanelContainer p => (p.GetThemeStylebox("panel") as StyleBoxTexture)?.Texture,
+                _ => null,
+            };
+            if (texture == null || ((Control)node).Size.X <= width) continue;
+            width = ((Control)node).Size.X;
+            widest = texture;
+        }
+        // An icon is not the bar; the strip spans most of the screen.
+        if (widest == null || width < 600) { Game.WarnOnce("stone", "The top bar has no wide picture; the page keeps its drawn stone."); return null; }
+        return _stone = Pictures.Want("ui:stone", () => widest, 1400);
     }
 
     static string[] _topBar;

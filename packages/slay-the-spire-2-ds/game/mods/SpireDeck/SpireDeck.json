@@ -3,7 +3,7 @@
   "name": "SpireDeck",
   "author": "CD's Retro Corner",
   "description": "Feeds Slay the Spire 2 DS, the DroidDeck bottom-screen companion. Reads only; does nothing without DroidDeck.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "has_pck": false,
   "has_dll": true,
   "dependencies": [],

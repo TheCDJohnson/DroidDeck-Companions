@@ -21,7 +21,7 @@ namespace SpireDeck;
 [ModInitializer("Start")]
 public static class Entry
 {
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
     internal static Link Link;
     static readonly Stopwatch Clock = Stopwatch.StartNew();
     static readonly Dictionary<string, string> Last = new();   // topic -> last line sent on this connection

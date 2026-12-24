@@ -14,6 +14,8 @@ assert.match(types(Route.plan(lanes, at({ hp: 20 }))), /RestSite/, "hurt: takes 
 assert.match(types(Route.plan(lanes, at({ hp: 80 }))), /Elite/, "healthy: takes the elites");
 assert.match(types(Route.plan(lanes, at({ hp: 80, mode: "safe" }))), /RestSite/, "safe mode avoids double elites");
 
+assert.match(types(Route.plan(lanes, at({ hp: 40, mode: "greedy" }))), /Elite/, "greedy mode goes for elites at half health");
+
 // Shop lane or plain fights.
 const shops = { nodes: [N(3, 0, "Ancient", [1, 1], [5, 1]), N(1, 1, "Shop", [3, 2]), N(5, 1, "Monster", [3, 2]), N(3, 2, "Boss")] };
 assert.match(types(Route.plan(shops, at({ gold: 200 }))), /Shop/, "rich: takes the shop");

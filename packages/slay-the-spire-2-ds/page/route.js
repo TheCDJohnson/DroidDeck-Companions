@@ -5,10 +5,11 @@
   const LOSS = { Monster: [0.09, 0.11, 0.12], Elite: [0.24, 0.27, 0.28], Unknown: [0.035, 0.045, 0.05] };
   const KEEP = 60; // ways kept per map point; the map is small, so this stays close to trying them all
   const REST = 0.3;
+  // What a room is worth in each mode. Safe walks around fights and elites towards rest sites; Greedy looks for elites and fights.
   const MODES = {
-    auto: { risk: 1, reward: 1 },
-    safe: { risk: 2.2, reward: 0.55 },
-    greedy: { risk: 0.55, reward: 1.6 },
+    auto: { risk: 1, Monster: 1, Elite: 3.4, Unknown: 1.1, Treasure: 2.6, RestSite: 1.6, shop: 1 },
+    safe: { risk: 2.2, Monster: -0.6, Elite: -5, Unknown: 0.9, Treasure: 2.6, RestSite: 3.2, shop: 1 },
+    greedy: { risk: 0.3, Monster: 1.6, Elite: 9, Unknown: 1, Treasure: 4, RestSite: 0.5, shop: 0.8 },
   };
   const id = (n) => n.c + "," + n.r;
 
@@ -42,20 +43,20 @@
       if (hp <= 0.02) { score -= mode.risk * 8; hp = 0.02; }
     }
     switch (node.t) {
-      case "Monster": score += 1 * mode.reward; gold += 15; break;
-      case "Elite": score += 3.4 * mode.reward; gold += 35; break;
-      case "Unknown": score += 1.1 * mode.reward; gold += 8; break;
-      case "Treasure": score += 2.6 * mode.reward; gold += 30; break;
+      case "Monster": score += mode.Monster; gold += 15; break;
+      case "Elite": score += mode.Elite; gold += 35; break;
+      case "Unknown": score += mode.Unknown; gold += 8; break;
+      case "Treasure": score += mode.Treasure; gold += 30; break;
       case "Shop": {
         const worth = shop(gold);
-        score += worth;
+        score += worth * mode.shop;
         if (worth) { did = "spend"; gold = Math.round(gold * 0.25); }
         break;
       }
       case "RestSite": {
         // Below about 60% the heal matters more than an upgrade.
-        if (hp < 0.6) { did = "heal"; score += (0.6 - hp) * 5 * mode.risk; hp = Math.min(1, hp + REST); }
-        else { did = "upgrade"; score += 1.6; }
+        if (hp < 0.6) { did = "heal"; score += (0.6 - hp) * 5 * mode.risk; hp = Math.min(1, hp + REST); if (mode === MODES.safe) score += 1.6; }
+        else { did = "upgrade"; score += mode.RestSite; }
         break;
       }
       default: break;

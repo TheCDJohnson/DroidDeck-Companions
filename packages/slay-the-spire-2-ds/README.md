@@ -10,7 +10,7 @@ It opens the battle page when a fight starts and the map when it ends.
 
 > **Status:** not yet tested with the real game. The mod compiles and the page works with sample data.
 
-Pictures, map, font, names and texts are copied from the running game. The package carries no game art. The mod only reads: it plays no card, picks no room and changes no save.
+Pictures, map, stone, font, names and texts are copied from the running game. The package carries no game art. The mod only reads: it plays no card, picks no room and changes no save.
 
 ## Before you start
 
