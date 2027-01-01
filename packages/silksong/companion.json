@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "silksong",
+  "name": "Silksong Map, Crest and Cheats",
+  "version": "0.1.0",
+  "author": "CD's Retro Corner",
+  "description": "Hornet's map with markers, crest and tools, inventory, tasks and hunter's journal on the bottom screen, drawn with the game's own art, plus optional cheats: infinite health, infinite silk to heal, infinite tools and more.",
+  "games": [{ "steam": 1030300 }],
+  "page": "page/index.html",
+  "link": { "listen": "tcp://127.0.0.1:27431", "framing": "lines", "token": true },
+  "install": {
+    "files": [
+      { "from": "game/BepInEx/plugins/NeedleDeck", "to": "BepInEx/plugins/NeedleDeck" }
+    ],
+    "downloads": [
+      {
+        "url": "https://ccdn.thunderstore.io/live/repository/packages/silksong_modding-BepInExPack_Silksong-1.0.3.zip",
+        "sha256": "a343275c6953ff12233e059d6d406fbdb9faf795fa695f12d5e7ad5c70fb6da7",
+        "unzip": true,
+        "from": "BepInExPack",
+        "ifMissing": "BepInEx/core/BepInEx.Preloader.dll"
+      }
+    ],
+    "env": { "WINEDLLOVERRIDES": "winhttp=n,b" }
+  },
+  "permissions": ["commands"]
+}

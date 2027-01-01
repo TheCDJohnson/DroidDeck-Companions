@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Built against reference assemblies only, so no game files are needed. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>NeedleDeck</AssemblyName>
+    <Version>0.1.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <RestoreSources>https://api.nuget.org/v3/index.json;https://nuget.bepinex.dev/v3/index.json</RestoreSources>
+    <!-- Folder with BepInEx/core inside, from fetch_loader.py -->
+    <LoaderDir Condition="'$(LoaderDir)' == ''">$(MSBuildThisFileDirectory)../../loader</LoaderDir>
+  </PropertyGroup>
+  <!-- LibsDir and UnityDir: unpacked copies of the two packages, for building without a package restore. -->
+  <ItemGroup Condition="'$(LibsDir)' == ''">
+    <PackageReference Include="Silksong.GameLibs" Version="1.2.0-silksong1.0.30000" />
+    <PackageReference Include="UnityEngine.Modules" Version="6000.0.50" IncludeAssets="compile" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LibsDir)' != ''">
+    <Reference Include="$(LibsDir)/Assembly-CSharp.dll;$(LibsDir)/TeamCherry.*.dll" Private="false" />
+    <Reference Include="$(UnityDir)/UnityEngine.dll;$(UnityDir)/UnityEngine.*Module.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(LoaderDir)/BepInEx/core/BepInEx.dll" Private="false" />
+    <Reference Include="$(LoaderDir)/BepInEx/core/0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Silksong Companion</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/droiddeck/bridge.js"></script>
+</head>
+<body>
+  <div id="game" hidden>
+    <header>
+      <div id="vitals"><div id="masks"></div><div id="silk"><i></i><span></span></div></div>
+      <div id="purse"><span id="geo"></span><span id="shards"></span></div>
+    </header>
+    <main>
+      <section id="map">
+        <canvas id="canvas"></canvas>
+        <p id="area"></p>
+        <div id="tools">
+          <button id="in" aria-label="Zoom in">+</button>
+          <button id="out" aria-label="Zoom out">−</button>
+          <button id="follow" aria-label="Follow Hornet">◎</button>
+          <button id="marking" aria-label="Place markers" hidden></button>
+        </div>
+        <div id="palette" hidden></div>
+        <p id="nomap" hidden></p>
+      </section>
+      <section id="gear" hidden></section>
+      <section id="items" hidden></section>
+      <section id="tasks" hidden></section>
+      <section id="journal" hidden></section>
+      <section id="cheats" hidden></section>
+    </main>
+    <nav role="tablist"></nav>
+  </div>
+  <div id="waiting"><h1>Silksong</h1><hr><p></p></div>
+  <div id="say" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
