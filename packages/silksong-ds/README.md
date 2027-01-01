@@ -11,6 +11,10 @@ A bottom-screen companion for Hollow Knight: Silksong, built on [DroidDeck-Compa
 
 > **Status:** tested with the real game on an AYN Thor (version 0.1.0). 0.1.1 only changes the name and ID.
 
+<img src="../../screenshots/silksong-ds.png" width="480" alt="Silksong on the top screen, the live map on the bottom">
+
+On an AYN Thor: Silksong above, the companion's map below.
+
 Cheats start off and stay as you leave them (`BepInEx/config/retrocorner.needledeck.cfg`). Rosaries, shards, gear, markers and opened slots become part of your save when the game saves, so copy your save first if you want to be able to go back.
 
 ## Install
