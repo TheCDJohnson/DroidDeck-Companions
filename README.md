@@ -33,7 +33,7 @@ Companion pages I make for PC games. They run on the bottom screen of dual-scree
     </td>
   </tr>
   <tr>
-    <td width="45%"><a href="screenshots/silksong-ds.png"><img src="screenshots/silksong-ds.png" alt="The Silksong DS page, shown with sample data" width="100%"></a></td>
+    <td width="45%"><a href="screenshots/silksong-ds.png"><img src="screenshots/silksong-ds.png" alt="Hollow Knight: Silksong on the top screen, Silksong DS on the bottom screen" width="100%"></a></td>
     <td valign="top">
       <h3>Silksong DS</h3>
       <p>Map with markers, crest and tools, inventory, tasks and the hunter's journal, plus optional cheats such as infinite health and infinite silk.</p>
@@ -42,12 +42,12 @@ Companion pages I make for PC games. They run on the bottom screen of dual-scree
     </td>
   </tr>
   <tr>
-    <td width="45%"><a href="screenshots/hollow-knight.png"><img src="screenshots/hollow-knight.png" alt="The Hollow Knight page, shown with sample data" width="100%"></a></td>
+    <td width="45%"><a href="screenshots/hollow-knight-ds.png"><img src="screenshots/hollow-knight-ds.png" alt="The Hollow Knight DS page, shown with sample data" width="100%"></a></td>
     <td valign="top">
-      <h3>Hollow Knight</h3>
+      <h3>Hollow Knight DS</h3>
       <p>Map with markers, charms and notches, inventory, progress and the Hunter's Journal, plus optional cheats such as infinite health and infinite soul.</p>
       <p><b>Game:</b> Hollow Knight (Steam)<br><b>Status:</b> Not tested with the real game yet, no download yet</p>
-      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/hollow-knight">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/hollow-knight/packages/hollow-knight/README.md">Details</a></p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/hollow-knight-ds">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/hollow-knight-ds/packages/hollow-knight-ds/README.md">Details</a></p>
     </td>
   </tr>
   <tr>
@@ -70,7 +70,7 @@ Companion pages I make for PC games. They run on the bottom screen of dual-scree
   </tr>
 </table>
 
-<sub>The Queens Domain, Ball x Pit and Megabonk pictures are from an AYN Thor. The others show the companion page with made-up sample data.</sub>
+<sub>The Queens Domain, Ball x Pit, Megabonk and Silksong pictures are from an AYN Thor. The others show the companion page with made-up sample data.</sub>
 
 ## Install
 
