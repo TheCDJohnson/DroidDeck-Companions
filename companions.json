@@ -14,9 +14,9 @@
       "permissions": [
         "commands"
       ],
-      "url": "https://github.com/TheCDJohnson/DroidDeck-Companions/releases/download/ball-x-pit-ds-0.1.4/ball-x-pit-ds-0.1.4.ddcompanion",
-      "sha256": "ddba2eb3a0451ffc4eff44e52b589cb4cadbb458db1fe9ea5779bd566b785df4",
-      "size": 57208,
+      "url": "https://github.com/TheCDJohnson/Ball-x-Pit-DS/releases/download/v0.1.4/ball-x-pit-ds-0.1.4.ddcompanion",
+      "sha256": "4a746d9d7cd054e0f13719b49aa9872c7c044395ee8e0bba4fc4aa7bac674431",
+      "size": 57179,
       "screenshot": "screenshots/ball-x-pit-ds.png"
     },
     {
@@ -51,9 +51,9 @@
       "permissions": [
         "commands"
       ],
-      "url": "https://github.com/TheCDJohnson/DroidDeck-Companions/releases/download/megabonk-ds-0.1.2/megabonk-ds-0.1.2.ddcompanion",
-      "sha256": "bc206a85f9e48d61d0ddcfb8fc996f120636294f608d86d0fef9712053926ba4",
-      "size": 65652,
+      "url": "https://github.com/TheCDJohnson/Megabonk-DS/releases/download/v0.1.2/megabonk-ds-0.1.2.ddcompanion",
+      "sha256": "4e758009a277ee327ce6d0042878d9e43d078217434f909f5e54147e9fb72607",
+      "size": 65707,
       "screenshot": "screenshots/megabonk-ds.png"
     },
     {
@@ -69,9 +69,9 @@
       "permissions": [
         "game-files:read"
       ],
-      "url": "https://github.com/TheCDJohnson/DroidDeck-Companions/releases/download/queens-domain-ds-0.4.1/queens-domain-ds-0.4.1.ddcompanion",
-      "sha256": "2a5175a0926c85248d0e7f56bdb548c24320166075b1206d7ceef1f2e1374030",
-      "size": 299890,
+      "url": "https://github.com/TheCDJohnson/Queens-Domain-DS/releases/download/v0.4.1/queens-domain-ds-0.4.1.ddcompanion",
+      "sha256": "832e915ecc676419110ae5c96b797b2917d8d14fb2af72ed2526c5c9ee9cf358",
+      "size": 299843,
       "screenshot": "screenshots/queens-domain-ds.png"
     },
     {
