@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "hollow-knight",
+  "name": "Hollow Knight Map, Charms and Cheats",
+  "version": "0.1.0",
+  "author": "CD's Retro Corner",
+  "description": "The map of Hallownest with markers, charms and notches, inventory, progress and the Hunter's Journal on the bottom screen, drawn with the game's own art, plus optional cheats: infinite health, infinite soul to heal, free notches and more.",
+  "games": [{ "steam": 367520 }],
+  "page": "page/index.html",
+  "link": { "listen": "tcp://127.0.0.1:27441", "framing": "lines", "token": true },
+  "install": {
+    "files": [
+      { "from": "game/BepInEx/plugins/NailDeck", "to": "BepInEx/plugins/NailDeck" },
+      { "from": "game/BepInEx/config/BepInEx.cfg", "to": "BepInEx/config/BepInEx.cfg" }
+    ],
+    "downloads": [
+      {
+        "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip",
+        "sha256": "6c57a714a892efb4e9e1fef63d608a3391f30ec984031c465404e4ee381a0755",
+        "unzip": true,
+        "ifMissing": "BepInEx/core/BepInEx.Preloader.dll"
+      }
+    ],
+    "env": { "WINEDLLOVERRIDES": "winhttp=n,b" }
+  },
+  "permissions": ["commands"]
+}

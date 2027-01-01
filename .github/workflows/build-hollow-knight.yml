@@ -1,0 +1,24 @@
+name: Build Hollow Knight
+on:
+  push:
+    branches: [hollow-knight]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: python3 mod/fetch_loader.py
+      - run: dotnet build mod/NailDeck/NailDeck.csproj -c Release -o out
+      - run: cp out/NailDeck.dll packages/hollow-knight/game/BepInEx/plugins/NailDeck/
+      - run: python3 tools/pack.py packages/hollow-knight
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hollow-knight-companion
+          path: dist/*.ddcompanion
+          if-no-files-found: error
