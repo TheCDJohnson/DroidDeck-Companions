@@ -27,7 +27,7 @@ The "Build Hollow Knight" workflow compiles the mod and attaches the `.ddcompani
 ```
 python3 mod/fetch_loader.py
 dotnet build mod/NailDeck/NailDeck.csproj -c Release -o out
-cp out/NailDeck.dll packages/hollow-knight/game/BepInEx/plugins/NailDeck/
+mkdir -p packages/hollow-knight/game/BepInEx/plugins/NailDeck && cp out/NailDeck.dll packages/hollow-knight/game/BepInEx/plugins/NailDeck/
 python3 tools/pack.py packages/hollow-knight
 ```
 

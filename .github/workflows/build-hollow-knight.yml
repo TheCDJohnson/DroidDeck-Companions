@@ -15,7 +15,7 @@ jobs:
           dotnet-version: "8.0.x"
       - run: python3 mod/fetch_loader.py
       - run: dotnet build mod/NailDeck/NailDeck.csproj -c Release -o out
-      - run: cp out/NailDeck.dll packages/hollow-knight/game/BepInEx/plugins/NailDeck/
+      - run: mkdir -p packages/hollow-knight/game/BepInEx/plugins/NailDeck && cp out/NailDeck.dll packages/hollow-knight/game/BepInEx/plugins/NailDeck/
       - run: python3 tools/pack.py packages/hollow-knight
       - uses: actions/upload-artifact@v4
         with:
