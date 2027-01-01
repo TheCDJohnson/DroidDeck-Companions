@@ -8,7 +8,7 @@ import urllib.request
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-item = json.loads((ROOT / "packages/silksong/companion.json").read_text(encoding="utf-8"))["install"]["downloads"][0]
+item = json.loads((ROOT / "packages/silksong-ds/companion.json").read_text(encoding="utf-8"))["install"]["downloads"][0]
 request = urllib.request.Request(item["url"], headers={"User-Agent": "Mozilla/5.0"})
 blob = urllib.request.urlopen(request, timeout=60).read()
 assert hashlib.sha256(blob).hexdigest() == item["sha256"], "the loader download does not match its sha256"

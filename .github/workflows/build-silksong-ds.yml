@@ -1,8 +1,8 @@
-name: Build Silksong
+name: Build Silksong DS
 on:
   push:
-    branches: [silksong]
-    tags: ["silksong-*"]
+    branches: [silksong-ds]
+    tags: ["silksong-ds-*"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,16 +16,16 @@ jobs:
           dotnet-version: "8.0.x"
       - run: python3 mod/fetch_loader.py
       - run: dotnet build mod/NeedleDeck/NeedleDeck.csproj -c Release -o out
-      - run: mkdir -p packages/silksong/game/BepInEx/plugins/NeedleDeck && cp out/NeedleDeck.dll packages/silksong/game/BepInEx/plugins/NeedleDeck/
-      - run: python3 tools/pack.py packages/silksong
+      - run: mkdir -p packages/silksong-ds/game/BepInEx/plugins/NeedleDeck && cp out/NeedleDeck.dll packages/silksong-ds/game/BepInEx/plugins/NeedleDeck/
+      - run: python3 tools/pack.py packages/silksong-ds
       - uses: actions/upload-artifact@v4
         with:
-          name: silksong-companion
+          name: silksong-ds
           path: dist/*.ddcompanion
           if-no-files-found: error
-  # A tag named silksong-<version> publishes that build as a release.
+  # A tag named silksong-ds-<version> publishes that build as a release.
   release:
-    if: startsWith(github.ref, 'refs/tags/silksong-')
+    if: startsWith(github.ref, 'refs/tags/silksong-ds-')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -34,11 +34,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: silksong-companion
+          name: silksong-ds
           path: dist
       - run: |
           file="dist/$GITHUB_REF_NAME.ddcompanion"
           test -f "$file"
-          gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --title "Silksong ${GITHUB_REF_NAME#silksong-}" --notes-file packages/silksong/RELEASE.md
+          gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --title "Silksong DS ${GITHUB_REF_NAME#silksong-ds-}" --notes-file packages/silksong-ds/RELEASE.md
         env:
           GH_TOKEN: ${{ github.token }}

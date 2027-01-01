@@ -21,7 +21,7 @@ namespace NeedleDeck;
 ///   SAY      a short answer to a tap that could not be carried out
 /// From the page: a word and its arguments, see Command().
 /// </summary>
-[BepInPlugin("retrocorner.needledeck", "NeedleDeck", "0.1.0")]
+[BepInPlugin("retrocorner.needledeck", "NeedleDeck", "0.1.1")]
 public class Plugin : BaseUnityPlugin
 {
     const int Port = 27431;

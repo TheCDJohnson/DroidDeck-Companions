@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "id": "silksong",
-  "name": "Silksong Map, Crest and Cheats",
-  "version": "0.1.0",
+  "id": "silksong-ds",
+  "name": "Silksong DS",
+  "version": "0.1.1",
   "author": "CD's Retro Corner",
   "description": "Hornet's map with markers, crest and tools, inventory, tasks and hunter's journal on the bottom screen, drawn with the game's own art, plus optional cheats: infinite health, infinite silk to heal, infinite tools and more.",
   "games": [{ "steam": 1030300 }],
