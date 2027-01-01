@@ -37,8 +37,8 @@ Companion pages I make for PC games. They run on the bottom screen of dual-scree
     <td valign="top">
       <h3>Silksong</h3>
       <p>Map with markers, crest and tools, inventory, tasks and the hunter's journal, plus optional cheats such as infinite health and infinite silk.</p>
-      <p><b>Game:</b> Hollow Knight: Silksong (Steam)<br><b>Status:</b> Tested on an AYN Thor, no download yet</p>
-      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/silksong">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/silksong/packages/silksong/README.md">Details</a></p>
+      <p><b>Game:</b> Hollow Knight: Silksong (Steam)<br><b>Status:</b> Tested on an AYN Thor</p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/releases/download/silksong-0.1.0/silksong-0.1.0.ddcompanion"><b>Download 0.1.0</b></a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/silksong">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/silksong/packages/silksong/README.md">Details</a></p>
     </td>
   </tr>
   <tr>
