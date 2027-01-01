@@ -1,34 +1,93 @@
-# DroidDeck companions
+# CD's Retro Corner: DroidDeck companions
 
-Companion pages for PC games on the bottom screen of dual-screen handhelds (AYN Thor, Retroid Pocket Duo), running inside [DroidDeck](https://github.com/Droid-Deck/DroidDeck).
+Companion pages I make for PC games. They run on the bottom screen of dual-screen handhelds like the AYN Thor and Retroid Pocket Duo, inside DroidDeck. Maps, stats, inventory and more sit below while the game plays on top.
 
-**Players:** start the game, open the bottom screen's **Companion** panel, tap **Packages** and install one from the Catalog. DroidDeck sets up whatever the game needs (mod files, launch options) and takes it all out again when you turn the package off. You can also turn a package on from the game's settings before you launch it.
+## Companions
 
-**Authors:** start from [DroidDeck-Companion-Template](https://github.com/Droid-Deck/DroidDeck-Companion-Template), then see [CONTRIBUTING.md](CONTRIBUTING.md) to list your package here.
+<table>
+  <tr>
+    <td width="45%"><a href="screenshots/queens-domain-ds.png"><img src="screenshots/queens-domain-ds.png" alt="Queen's Domain on the top screen, Queens Domain DS on the bottom screen" width="100%"></a></td>
+    <td valign="top">
+      <h3>Queens Domain DS</h3>
+      <p>A live map of the area, health, energy, level and XP, the weapon in your hand with its stats, coins and consumables. Chests, keys and secrets stay hidden until you tap them.</p>
+      <p><b>Game:</b> Queen's Domain (Steam)<br><b>Status:</b> Tested on an AYN Thor</p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/releases/download/queens-domain-ds-0.4.1/queens-domain-ds-0.4.1.ddcompanion"><b>Download 0.4.1</b></a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/queens-domain-ds">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/queens-domain-ds/packages/queens-domain-ds/README.md">Details</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="45%"><a href="screenshots/ball-x-pit-ds.png"><img src="screenshots/ball-x-pit-ds.png" alt="BALL x PIT on the top screen, Ball x Pit DS on the bottom screen" width="100%"></a></td>
+    <td valign="top">
+      <h3>Ball x Pit DS</h3>
+      <p>Your run's health, XP, gold and damage, the evolutions you can make right now, the full recipe guide and your unlocks.</p>
+      <p><b>Game:</b> BALL x PIT (Steam)<br><b>Status:</b> Tested on an AYN Thor</p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/releases/download/ball-x-pit-ds-0.1.4/ball-x-pit-ds-0.1.4.ddcompanion"><b>Download 0.1.4</b></a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/ball-x-pit-ds">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/ball-x-pit-ds/packages/ball-x-pit-ds/README.md">Details</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="45%"><a href="screenshots/megabonk-ds.png"><img src="screenshots/megabonk-ds.png" alt="Megabonk on the top screen, Megabonk DS on the bottom screen" width="100%"></a></td>
+    <td valign="top">
+      <h3>Megabonk DS</h3>
+      <p>A big map of the stage you can drag, zoom and pin, a damage meter for the last 60 seconds, and your stats, weapons, tomes and items.</p>
+      <p><b>Game:</b> Megabonk (Steam)<br><b>Status:</b> Tested on an AYN Thor</p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/releases/download/megabonk-ds-0.1.2/megabonk-ds-0.1.2.ddcompanion"><b>Download 0.1.2</b></a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/megabonk-ds">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/megabonk-ds/packages/megabonk-ds/README.md">Details</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="45%"><a href="screenshots/silksong.png"><img src="screenshots/silksong.png" alt="The Silksong page, shown with sample data" width="100%"></a></td>
+    <td valign="top">
+      <h3>Silksong</h3>
+      <p>Map with markers, crest and tools, inventory, tasks and the hunter's journal, plus optional cheats such as infinite health and infinite silk.</p>
+      <p><b>Game:</b> Hollow Knight: Silksong (Steam)<br><b>Status:</b> Tested on an AYN Thor, no download yet</p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/silksong">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/silksong/packages/silksong/README.md">Details</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="45%"><a href="screenshots/hollow-knight.png"><img src="screenshots/hollow-knight.png" alt="The Hollow Knight page, shown with sample data" width="100%"></a></td>
+    <td valign="top">
+      <h3>Hollow Knight</h3>
+      <p>Map with markers, charms and notches, inventory, progress and the Hunter's Journal, plus optional cheats such as infinite health and infinite soul.</p>
+      <p><b>Game:</b> Hollow Knight (Steam)<br><b>Status:</b> Not tested with the real game yet, no download yet</p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/hollow-knight">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/hollow-knight/packages/hollow-knight/README.md">Details</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="45%"><a href="screenshots/slay-the-spire-2-ds.png"><img src="screenshots/slay-the-spire-2-ds.png" alt="The Slay the Spire 2 DS page, shown with sample data" width="100%"></a></td>
+    <td valign="top">
+      <h3>Slay the Spire 2 DS</h3>
+      <p>In a fight: your hand, piles, energy, incoming damage and what every status effect means. Between fights: the map with a suggested route.</p>
+      <p><b>Game:</b> Slay the Spire 2 (Steam)<br><b>Status:</b> Not tested with the real game yet, no download yet</p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/slay-the-spire-2-ds">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/slay-the-spire-2-ds/packages/slay-the-spire-2-ds/README.md">Details</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="45%"><a href="screenshots/vampire-survivors-ds.png"><img src="screenshots/vampire-survivors-ds.png" alt="The Vampire Survivors DS page, shown with sample data" width="100%"></a></td>
+    <td valign="top">
+      <h3>Vampire Survivors DS</h3>
+      <p>A map of the ground you have walked with every chest, item and relic, an arrow to the nearest drop, what each evolution still needs, and a suggested pick.</p>
+      <p><b>Game:</b> Vampire Survivors (Steam)<br><b>Status:</b> Not tested with the real game yet, no download yet</p>
+      <p><a href="https://github.com/TheCDJohnson/DroidDeck-Companions/tree/vampire-survivors-ds">Source code</a> · <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/blob/vampire-survivors-ds/packages/vampire-survivors-ds/README.md">Details</a></p>
+    </td>
+  </tr>
+</table>
 
-## Packages
+<sub>The Queens Domain, Ball x Pit and Megabonk pictures are from an AYN Thor. The others show the companion page with made-up sample data.</sub>
 
-| | Package | Game | How it talks to the game |
-| --- | --- | --- | --- |
-| <img src="screenshots/isaac-duo.png" width="360"> | **[Isaac Duo](packages/isaac-duo)**<br>Map, pickups, items, stats and item descriptions; tap to use your active and pocket items. | The Binding of Isaac: Repentance(+) | [isaacDuo](https://github.com/Kyss007/isaacDuo)'s Lua mod by Kyss007, unchanged, with the REPENTOGON launcher fetched from its official release |
-| <img src="screenshots/skyrim-dual-screen.png" width="360"> | **[Skyrim Dual Screen](packages/skyrim-dual-screen)**<br>Vitals, the eight hotkeys, items, spells and shouts, skills and quests; tap to equip, cast, drink or track. | The Elder Scrolls V: Skyrim Special Edition | [SkyrimWebSocket](https://github.com/andreyvelsk/SkyrimWebSocket)'s SKSE plugin by andreyvelsk (MIT), fetched from its release. You add SKSE and the Address Library. |
-| <img src="screenshots/source-console.png" width="360"> | **[Source Console](packages/source-console)**<br>Quick save and load, the current map and the live console. | Portal 2 | The game's own console port (`-netconport`), password-protected with a secret DroidDeck makes. No mod. |
-| <img src="screenshots/stardew-dual-screen.png" width="360"> | **[Stardew Dual Screen](packages/stardew-dual-screen)**<br>The day, gold, energy, hotbar, backpack, quests, crops, machines, friends and bundles; tap the hotbar to switch tools. | Stardew Valley | Profmags's [Stardew Dual Screen Mod](https://github.com/JoeCorrell/AYN-Thor-Dualscreen-Mods) and SMAPI, both fetched from their releases. |
-| <img src="screenshots/thor-pipboy.png" width="360"> | **[Thor Pip-Boy](packages/thor-pipboy)**<br>A green-screen Pip-Boy: stats, inventory, quests, map, radio and favourites; tap to equip or use. | Fallout 4 | [Thor Pip-Boy](https://github.com/harmssi/thor-pipboy)'s F4SE plugin by harmssi, fetched from its release. You add F4SE and the Address Library. |
+## Install
 
-The Skyrim, Stardew and Fallout 4 screenshots are from an AYN Thor with each page fed by the mock in its `preview/` folder; each package's README has every tab.
+1. Download the companion's `.ddcompanion` file above.
+2. Import it in DroidDeck and turn it on for the game.
+3. Start the game from DroidDeck. The first launch needs internet and can take a few minutes while the mod loader sets itself up.
 
-## On a real device
+Every game has its own branch here with its full source code. These are unofficial fan projects; each game belongs to its owners.
 
-Both screens of an AYN Thor, each with the game running and its companion on the bottom screen.
+Found a problem? [Leave a comment on my YouTube channel](https://www.youtube.com/@CDsRetroCorner).
 
-| Stardew Valley with Stardew Dual Screen | Portal 2 with Source Console | Skyrim Special Edition with Skyrim Dual Screen | Fallout 4 with Thor Pip-Boy |
-| --- | --- | --- | --- |
-| <img src="screenshots/dual-screen/stardew-dual-screen.jpg" width="300"> | <img src="screenshots/dual-screen/source-console.jpg" width="300"> | <img src="screenshots/dual-screen/skyrim-dual-screen.jpg" width="300"> | <img src="screenshots/dual-screen/thor-pipboy.jpg" width="300"> |
-| A new farm on day one: the hotbar on the bottom screen switched the game to the axe. | Quick save and the FPS counter (top left) pressed on the bottom screen; the map name comes from the game's own console. | In the Sleeping Giant Inn: health, magicka, stamina, level, gold, carry weight and the potions in the pack, read from the game through SKSE. | Outside Diamond City at noon: the HP bar in the game's HUD matches the page. Level, HP, AP, XP, S.P.E.C.I.A.L., limb condition, rads, caps and carry weight, read from the game through F4SE. |
+☕ Found this useful? **[Buy me a coffee](https://buymeacoffee.com/cdsretro)**
 
-## How it works
+<p align="center">
+  <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/releases"><img src="screenshots/download-button.svg" alt="Download companions" width="408"></a>
+</p>
 
-`companions.json` lists each package's zip (a GitHub release asset), its sha256 and size, its games and permissions. DroidDeck reads it from this repository and installs a package only if the download matches. CI ([`tools/validate.py`](tools/validate.py)) downloads every listed zip and checks it against the same rules DroidDeck applies, and that the entry matches the package's own `companion.json`. The format is described in DroidDeck's [`docs/development/bottom-screen-companion-api.md`](https://github.com/Droid-Deck/DroidDeck/blob/main/docs/development/bottom-screen-companion-api.md#companion-packages).
-
-Packages kept in this repository are published with `python tools/release.py <id>`, which zips `packages/<id>`, attaches it to the release `<id>-<version>` and updates its entry.
+<p align="center">
+  <a href="https://github.com/TheCDJohnson/DroidDeck-Companions/releases"><img src="https://img.shields.io/github/downloads/TheCDJohnson/DroidDeck-Companions/total?style=for-the-badge&label=Downloads&labelColor=2a1b52&color=6a4fd0" height="39" alt="Total downloads of all companions"></a>
+</p>
