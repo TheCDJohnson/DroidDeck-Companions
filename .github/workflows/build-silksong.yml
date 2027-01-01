@@ -15,7 +15,7 @@ jobs:
           dotnet-version: "8.0.x"
       - run: python3 mod/fetch_loader.py
       - run: dotnet build mod/NeedleDeck/NeedleDeck.csproj -c Release -o out
-      - run: cp out/NeedleDeck.dll packages/silksong/game/BepInEx/plugins/NeedleDeck/
+      - run: mkdir -p packages/silksong/game/BepInEx/plugins/NeedleDeck && cp out/NeedleDeck.dll packages/silksong/game/BepInEx/plugins/NeedleDeck/
       - run: python3 tools/pack.py packages/silksong
       - uses: actions/upload-artifact@v4
         with:

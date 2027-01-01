@@ -26,7 +26,7 @@ The "Build Silksong" workflow compiles the mod and attaches the `.ddcompanion`. 
 ```
 python3 mod/fetch_loader.py
 dotnet build mod/NeedleDeck/NeedleDeck.csproj -c Release -o out
-cp out/NeedleDeck.dll packages/silksong/game/BepInEx/plugins/NeedleDeck/
+mkdir -p packages/silksong/game/BepInEx/plugins/NeedleDeck && cp out/NeedleDeck.dll packages/silksong/game/BepInEx/plugins/NeedleDeck/
 python3 tools/pack.py packages/silksong
 ```
 
