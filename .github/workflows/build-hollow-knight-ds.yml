@@ -1,8 +1,8 @@
-name: Build Hollow Knight DS and Silksong DS
+name: Build Hollow Knight DS
 on:
   push:
     branches: [hollow-knight-ds]
-    tags: ["hollow-knight-ds-*", "silksong-ds-*"]
+    tags: ["hollow-knight-ds-*"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,25 +12,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: 8.0.x }
-      - run: python3 tools/sync_pages.py --check && node shared/font.test.js
-      - run: sh mod/fetch_refs.sh
-      - run: dotnet build mod/HollowDeck/HollowDeck.csproj -c Release -o out/hk
-      - run: dotnet build mod/SilkDeck/SilkDeck.csproj -c Release -o out/ss
-      # The reference set above is from Hollow Knight 1.5.78; the current build must have every name the mod uses too.
-      - run: dotnet run --project mod/RefCheck -- out/hk/HollowDeck.dll refs/hk-now refs/hk
-      - run: |
-          cp out/hk/HollowDeck.dll packages/hollow-knight-ds/game/BepInEx/plugins/HollowDeck/
-          cp out/ss/SilkDeck.dll packages/silksong-ds/game/BepInEx/plugins/SilkDeck/
-          python3 tools/pack.py packages/hollow-knight-ds && python3 tools/pack.py packages/silksong-ds
-          sha256sum dist/*
+        with:
+          dotnet-version: "8.0.x"
+      - run: python3 mod/fetch_loader.py
+      - run: dotnet build mod/NailDeck/NailDeck.csproj -c Release -o out
+      - run: mkdir -p packages/hollow-knight-ds/game/BepInEx/plugins/NailDeck && cp out/NailDeck.dll packages/hollow-knight-ds/game/BepInEx/plugins/NailDeck/
+      - run: python3 tools/pack.py packages/hollow-knight-ds
       - uses: actions/upload-artifact@v4
-        with: { name: hollow-knight-ds, path: "dist/hollow-knight-ds-*", if-no-files-found: error }
-      - uses: actions/upload-artifact@v4
-        with: { name: silksong-ds, path: "dist/silksong-ds-*", if-no-files-found: error }
-  # A tag named <package>-<version> publishes that package as a release.
+        with:
+          name: hollow-knight-ds
+          path: dist/*.ddcompanion
+          if-no-files-found: error
+  # A tag named hollow-knight-ds-<version> publishes that build as a release.
   release:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/hollow-knight-ds-')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -38,10 +33,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { path: dist, merge-multiple: true }
+        with:
+          name: hollow-knight-ds
+          path: dist
       - run: |
-          file="dist/$GITHUB_REF_NAME.ddcompanion"; test -f "$file"; id="${GITHUB_REF_NAME%-*}"
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then gh release upload "$GITHUB_REF_NAME" "$file"
-          else gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "packages/$id/RELEASE.md"; fi
+          file="dist/$GITHUB_REF_NAME.ddcompanion"
+          test -f "$file"
+          gh release create "$GITHUB_REF_NAME" "$file" --verify-tag --title "Hollow Knight DS ${GITHUB_REF_NAME#hollow-knight-ds-}" --notes-file packages/hollow-knight-ds/RELEASE.md
         env:
           GH_TOKEN: ${{ github.token }}

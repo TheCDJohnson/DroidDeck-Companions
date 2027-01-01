@@ -1,28 +1,40 @@
 # Hollow Knight DS
 
-A bottom-screen companion for Hollow Knight, built on [DroidDeck-Companion-Template](https://github.com/Droid-Deck/DroidDeck-Companion-Template).
+A bottom-screen companion for Hollow Knight, built on [DroidDeck-Companion-Template](https://github.com/Droid-Deck/DroidDeck-Companion-Template). It is the sister of the Silksong companion, with the same screens and controls.
 
-- **Map**: the game's own map, filling in by the game's own rules: areas once you own their map, rooms once they are charted, pins once you have them. Drag, pinch, or follow yourself. Press and hold to leave a mark of your own; marks are kept per save slot on the device.
-- **Charms**: your nail and your charms, with notches. Tap something equipped to open the game's own menu there. Changing it follows the game's rule: at a bench.
-- **Top line**: health, soul and geo, and the area you are in.
+- **Always there**: masks, lifeblood, soul and soul vessels, geo and essence.
+- **Map**: the parts you have mapped, drawn with the game's own art. Drag, pinch, follow the Knight, place and remove markers. As in the game, you only see yourself with Wayward Compass equipped.
+- **Charms**: what you wear, your notches, and every charm you own. Equip and remove them while resting on a bench; overcharming works as in the game.
+- **Inventory**: belongings, abilities, spells and nail arts, with their descriptions.
+- **Progress**: Hollow Knight has no task list, so this shows what there is to finish: dreamers, grubs, essence, mask shards, vessel fragments, charms, maps, trials and pantheons. Each appears only once you have come across it.
+- **Journal**: every creature you have recorded, with the hunter's notes.
+- **Cheats**: infinite health, infinite soul (so Focus always heals), free notches, endless jumps, change charms anywhere, always show yourself on the map, 2/5/10 times damage, and buttons to heal, fill soul or add geo and essence.
 
-> **Status:** 0.1.0 has not been run with the real game yet. It compiles against the community's reference assemblies for 1.5.78, and every game name is checked against the current 1.5.12620 build.
+> **Status:** version 0.1.1 is compiled against Hollow Knight 1.5.12620's classes, and the page is tested in a desktop browser with made-up data. It has not been run with the game yet.
 
-Rooms, pins, icons, words and both typefaces come from the running game; the package carries none of them. The page's lines and marks are original. The mod changes no item, stat or save: opening the menu presses the game's own inventory button.
+Cheats start off and stay as you leave them (`BepInEx/config/retrocorner.naildeck.cfg`). Geo, essence, charms and markers become part of your save when the game saves, so copy your save first if you want to be able to go back.
 
-The marker on the map always shows, also without the compass equipped.
+## Install
+
+Import `hollow-knight-ds-0.1.1.ddcompanion` in DroidDeck and turn it on for Hollow Knight, version 1.5.12620 (the current one on Steam). It downloads BepInEx 5 into the game folder.
+
+If something is missing, look at `BepInEx/LogOutput.log` in the game folder: lines from this mod say `NailDeck`.
 
 ## Build
 
-The "Build Hollow Knight DS and Silksong DS" workflow compiles both mods and attaches the `.ddcompanion` files to each run on the `hollow-knight-ds` branch. Shared parts are in `mod/DeckCore` and `shared/page`; after changing the page, run `python3 tools/sync_pages.py`.
+The "Build Hollow Knight DS" workflow compiles the mod and attaches the `.ddcompanion`. Or, with the .NET 8 SDK:
 
-## If something is missing
-
-Look at `BepInEx/LogOutput.log` in the game folder. Lines from this mod name whatever it could not find or read.
-The mod loader is BepInEx 5. It does not work together with mods installed through Lumafly.
+```
+python3 mod/fetch_loader.py
+dotnet build mod/NailDeck/NailDeck.csproj -c Release -o out
+mkdir -p packages/hollow-knight-ds/game/BepInEx/plugins/NailDeck && cp out/NailDeck.dll packages/hollow-knight-ds/game/BepInEx/plugins/NailDeck/
+python3 tools/pack.py packages/hollow-knight-ds
+```
 
 ## Preview
 
-`python3 tools/preview.py packages/hollow-knight-ds`, then open http://127.0.0.1:8765/. The sample's places, items and icons are made up (`shared/make_samples.py`).
+`python3 tools/preview.py packages/hollow-knight-ds`, then open http://127.0.0.1:8765/. `preview/make_sample.py` rewrites the sample, which has only drawn placeholders.
 
-Port 27440. Credits are in `game/THIRD-PARTY.txt`. MIT licensed. Unofficial fan project; Hollow Knight belongs to Team Cherry.
+## Credits
+
+The screens follow SilksongAndroid by jakobkhansen and contributors (MIT, see `licenses/`). The mod loader is BepInEx (LGPL-2.1), downloaded from its own release page. No game art is in this package: pictures are copied from your running game. Port 27441. MIT licensed.

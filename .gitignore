@@ -4,6 +4,4 @@ bin/
 obj/
 out/
 loader/
-refs/
-packages/hollow-knight-ds/game/BepInEx/plugins/HollowDeck/*.dll
-packages/silksong-ds/game/BepInEx/plugins/SilkDeck/*.dll
+packages/*/game/BepInEx/plugins/NailDeck/NailDeck.dll

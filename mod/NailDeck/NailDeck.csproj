@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Built against reference assemblies only, so no game files are needed. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>NailDeck</AssemblyName>
+    <Version>0.1.1</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <!-- Folder with BepInEx/core inside, from fetch_loader.py -->
+    <LoaderDir Condition="'$(LoaderDir)' == ''">$(MSBuildThisFileDirectory)../../loader</LoaderDir>
+  </PropertyGroup>
+  <!-- LibsDir: an unpacked copy of the package, for building without a package restore. -->
+  <ItemGroup Condition="'$(LibsDir)' == ''">
+    <PackageReference Include="HollowKnight.GameLibs" Version="1.0.3-hollowknight.1.5.12620.api78" IncludeAssets="compile" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LibsDir)' != ''">
+    <Reference Include="$(LibsDir)/Assembly-CSharp.dll;$(LibsDir)/PlayMaker.dll;$(LibsDir)/TeamCherry.*.dll" Private="false" />
+    <Reference Include="$(LibsDir)/UnityEngine.dll;$(LibsDir)/UnityEngine.*Module.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(LoaderDir)/BepInEx/core/BepInEx.dll" Private="false" />
+    <Reference Include="$(LoaderDir)/BepInEx/core/0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>

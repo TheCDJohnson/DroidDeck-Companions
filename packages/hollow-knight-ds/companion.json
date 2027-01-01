@@ -2,54 +2,26 @@
   "format": 1,
   "id": "hollow-knight-ds",
   "name": "Hollow Knight DS",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "CD's Retro Corner",
-  "description": "A map that fills in as the game's own does, with your health and money, your nail and your charms. Tap one to open the game's menu for it. Rooms, icons and lettering come from the running game.",
-  "games": [
-    {
-      "steam": 367520
-    }
-  ],
+  "description": "The map of Hallownest with markers, charms and notches, inventory, progress and the Hunter's Journal on the bottom screen, drawn with the game's own art, plus optional cheats: infinite health, infinite soul to heal, free notches and more.",
+  "games": [{ "steam": 367520 }],
   "page": "page/index.html",
-  "link": {
-    "listen": "tcp://127.0.0.1:27440",
-    "framing": "lines",
-    "token": true
-  },
+  "link": { "listen": "tcp://127.0.0.1:27441", "framing": "lines", "token": true },
   "install": {
     "files": [
-      {
-        "from": "game/winhttp.dll",
-        "to": "winhttp.dll"
-      },
-      {
-        "from": "game/doorstop_config.ini",
-        "to": "doorstop_config.ini"
-      },
-      {
-        "from": "game/BepInEx/plugins/HollowDeck",
-        "to": "BepInEx/plugins/HollowDeck"
-      },
-      {
-        "from": "game/BepInEx/config/BepInEx.cfg",
-        "to": "BepInEx/config/BepInEx.cfg"
-      }
+      { "from": "game/BepInEx/plugins/NailDeck", "to": "BepInEx/plugins/NailDeck" },
+      { "from": "game/BepInEx/config/BepInEx.cfg", "to": "BepInEx/config/BepInEx.cfg" }
     ],
     "downloads": [
       {
-        "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.5/BepInEx_win_x64_5.4.23.5.zip",
-        "sha256": "82f9878551030f54657792c0740d9d51a09500eeae1fba21106b0c441e6732c4",
-        "to": "BepInEx/core",
+        "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip",
+        "sha256": "6c57a714a892efb4e9e1fef63d608a3391f30ec984031c465404e4ee381a0755",
         "unzip": true,
-        "from": "BepInEx/core",
-        "ifMissing": "BepInEx/core/BepInEx.dll"
+        "ifMissing": "BepInEx/core/BepInEx.Preloader.dll"
       }
     ],
-    "env": {
-      "WINEDLLOVERRIDES": "winhttp=n,b"
-    }
+    "env": { "WINEDLLOVERRIDES": "winhttp=n,b" }
   },
-  "permissions": [
-    "commands"
-  ]
+  "permissions": ["commands"]
 }
